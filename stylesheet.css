@@ -30,22 +30,6 @@
   --success-color: #4caf50;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --primary-color: #ff4d6d;
-    --primary-hover: #ff758f;
-    --bg-color: #121212;
-    --text-color: #e0e0e0;
-    --link-color: #ba68c8; /* Lighter Purple */
-    --link-hover: #e1bee7; /* Even Lighter Purple */
-    --border-color: #333333;
-    --card-bg: #1e1e1e;
-    --bibtex-bg: #2d2d2d;
-    --highlight-bg: #2d2a15;
-    --success-color: #4caf50;
-  }
-}
-
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
@@ -237,7 +221,6 @@ span.highlight {
   display: none !important;
 }
 
-
 /* BibTeX copy block adjustments */
 .bibtex-block {
   margin-top: 10px;
@@ -273,12 +256,6 @@ span.highlight {
 
 [data-theme="dark"] .copy-btn.success {
   background-color: rgba(76, 175, 80, 0.1) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .copy-btn.success {
-    background-color: rgba(76, 175, 80, 0.1) !important;
-  }
 }
 
 /* Collapsible Abstract/Description */
@@ -441,7 +418,6 @@ span.highlight {
   display: none;
 }
 
-
 /* Footer Styles */
 .footer-text {
   font-size: 11px;
@@ -467,12 +443,6 @@ span.highlight {
 /* Dark Mode Profile Image Blending */
 [data-theme="dark"] img.hoverZoomLink {
   filter: brightness(0.85) contrast(1.05);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) img.hoverZoomLink {
-    filter: brightness(0.85) contrast(1.05);
-  }
 }
 
 /* Projects Section Styling */

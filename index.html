@@ -436,12 +436,8 @@
 
       // Theme toggle implementation
       const themeToggle = document.getElementById('theme-toggle');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-      let currentTheme = localStorage.getItem('theme');
-      if (!currentTheme) {
-        currentTheme = prefersDark.matches ? 'dark' : 'light';
-      }
+      // Default to light regardless of OS preference; only an explicit toggle (saved in localStorage) switches to dark.
+      const currentTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
 
       document.documentElement.setAttribute('data-theme', currentTheme);
       updateToggleIcon(currentTheme);
