@@ -276,9 +276,7 @@
           let videoHtml = '';
           if (paper.videoSrc) {
             videoHtml = `
-              <video width="100%" height="100%" muted autoplay loop playsinline>
-                <source src="${paper.videoSrc}" type="video/mp4">
-              </video>
+              <video width="100%" height="100%" muted loop playsinline preload="none" data-src="${paper.videoSrc}"></video>
             `;
           }
 
@@ -575,12 +573,26 @@
         });
       }
 
+      // Hover previews: a video is fetched only the first time its thumbnail is hovered, then paused on leave
+      function initVideoPreviews() {
+        document.querySelectorAll('.paper-preview video[data-src]').forEach(video => {
+          const preview = video.closest('.paper-preview');
+          preview.addEventListener('mouseenter', () => {
+            if (!video.getAttribute('src')) video.src = video.dataset.src;
+            const playing = video.play();
+            if (playing) playing.catch(() => {});
+          });
+          preview.addEventListener('mouseleave', () => video.pause());
+        });
+      }
+
       // Initialize render on load
       document.addEventListener('DOMContentLoaded', () => {
         if (typeof papersData !== 'undefined') {
           renderPapers(papersData);
           updateCategoryCounters();
           initAbstractToggles();
+          initVideoPreviews();
           // Default view: salient (highlighted) papers only. Applied after initAbstractToggles, which needs every row visible to measure it.
           filterCategory('salient', document.querySelector(".filter-link[onclick*=\"'salient'\"]"));
         }
