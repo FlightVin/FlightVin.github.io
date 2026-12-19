@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Vineeth Bhat">
-    <meta property="og:title" content="Vineeth&#x27;s blog: Enhancing the GFS, Jul 2025">
+    <meta property="og:title" content="Vineeth&#x27;s blog: Enhancing the GFS, Dec 2024">
     <meta property="og:description" content="With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.">
     <meta property="og:url" content="https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/">
     <meta property="og:locale" content="en_US">
@@ -20,16 +20,16 @@
     <meta property="og:image:width" content="400">
     <meta property="og:image:height" content="400">
     <meta property="og:image:alt" content="Photo of Vineeth Bhat">
-    <meta property="article:published_time" content="2025-07-15T20:47:18">
+    <meta property="article:published_time" content="2024-12-29T20:47:18">
     <meta property="article:author" content="https://flightvin.github.io/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@vin_bhat">
     <meta name="twitter:creator" content="@vin_bhat">
-    <meta name="twitter:title" content="Vineeth&#x27;s blog: Enhancing the GFS, Jul 2025">
+    <meta name="twitter:title" content="Vineeth&#x27;s blog: Enhancing the GFS, Dec 2024">
     <meta name="twitter:description" content="With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.">
     <meta name="twitter:image" content="https://flightvin.github.io/images/vineeth-bhat.jpeg">
     <meta name="twitter:image:alt" content="Photo of Vineeth Bhat">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Enhancing the GFS", "description": "With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.", "datePublished": "2025-07-15T20:47:18", "url": "https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/", "mainEntityOfPage": "https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/", "image": "https://flightvin.github.io/images/vineeth-bhat.jpeg", "author": {"@type": "Person", "name": "Vineeth Bhat", "url": "https://flightvin.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Vineeth's blog", "url": "https://flightvin.github.io/blogs/"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Enhancing the GFS", "description": "With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.", "datePublished": "2024-12-29T20:47:18", "url": "https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/", "mainEntityOfPage": "https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/", "image": "https://flightvin.github.io/images/vineeth-bhat.jpeg", "author": {"@type": "Person", "name": "Vineeth Bhat", "url": "https://flightvin.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Vineeth's blog", "url": "https://flightvin.github.io/blogs/"}}</script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNFTP289PZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -56,10 +56,10 @@
     </div>
     <main class="blog-container">
       <h1 class="blog-title">Enhancing the GFS</h1>
-      <p class="blog-meta"><a href="../../">Vineeth Bhat</a> &middot; <time datetime="2025-07-15T20:47:18">2025-07-15</time></p>
+      <p class="blog-meta"><a href="../../">Vineeth Bhat</a> &middot; <time datetime="2024-12-29T20:47:18">2024-12-29</time></p>
       <article class="blog-content">
 
-<p class="wp-block-paragraph">(Written on 29th December, 2025; <a href="https://github.com/FlightVin/flightvin.github.io/blob/c9ceda1ade3b2669f342a14f4b70cf326db2a0ca/_posts/2024-12-29-a-project-on-the-gfs.md">GitHub permalink)</a></p>
+<p class="wp-block-paragraph">(Written on 29th December, 2024; <a href="https://github.com/FlightVin/flightvin.github.io/blob/c9ceda1ade3b2669f342a14f4b70cf326db2a0ca/_posts/2024-12-29-a-project-on-the-gfs.md">GitHub permalink)</a></p>
 
 
 
@@ -68,7 +68,7 @@
 
 
 <ol class="wp-block-list">
-<li><strong>Localized Implementation:</strong> Implemented pretty much everything that&#8217;s offered by the Google File System inclusing
+<li><strong>Localized Implementation:</strong> Implemented pretty much everything that&#8217;s offered by the Google File System including
 <ol class="wp-block-list">
 <li>Write</li>
 
@@ -109,7 +109,7 @@
 
 
 
-<p class="wp-block-paragraph">using a codebase of 7200 LOC in Go. Evidently, we missed out on snapshoting and directory management and have left them as to-dos.</p>
+<p class="wp-block-paragraph">using a codebase of 7200 LOC in Go. Evidently, we missed out on snapshotting and directory management and have left them as to-dos.</p>
 
 
 
