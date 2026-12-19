@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Vineeth's blog</title>
+  <subtitle>Vineeth Bhat's notes on linear algebra, probability, statistics and systems.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://flightvin.github.io/blogs/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/"/>
+  <id>https://flightvin.github.io/blogs/</id>
+  <updated>2025-10-05T14:49:19Z</updated>
+  <author>
+    <name>Vineeth Bhat</name>
+    <uri>https://flightvin.github.io/</uri>
+  </author>
+  <icon>https://flightvin.github.io/images/favicon/apple-touch-icon.png</icon>
+  <entry>
+    <title>Confidence and Errors (Framework of Frequentist Hypothesis Testing)</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-10-05-confidence-and-errors-framework-of-frequentist-hypothesis-testing/"/>
+    <id>https://flightvin.github.io/blogs/2025-10-05-confidence-and-errors-framework-of-frequentist-hypothesis-testing/</id>
+    <published>2025-10-05T14:49:19Z</published>
+    <updated>2025-10-05T14:49:19Z</updated>
+    <summary type="text">I wanted to note down Type I and II errors, p-values and confidence intervals.</summary>
+  </entry>
+  <entry>
+    <title>Information Theory</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-10-05-information-theory/"/>
+    <id>https://flightvin.github.io/blogs/2025-10-05-information-theory/</id>
+    <published>2025-10-05T13:03:19Z</published>
+    <updated>2025-10-05T13:03:19Z</updated>
+    <summary type="text">Basic principles of information theory – entropy, KL divergence.</summary>
+  </entry>
+  <entry>
+    <title>Estimation Theory (The Principles of Statistical Parameter Estimation)</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-14-estimation-theory-the-principles-of-statistical-parameter-estimation/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-14-estimation-theory-the-principles-of-statistical-parameter-estimation/</id>
+    <published>2025-09-14T19:05:31Z</published>
+    <updated>2025-09-14T19:05:31Z</updated>
+    <summary type="text">As an introduction to ML, I need to understand estimation theory – MLE, MAP and Bayesian Estimation.</summary>
+  </entry>
+  <entry>
+    <title>Gamma Family of Distributions</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-14-gamma-family-of-distributions/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-14-gamma-family-of-distributions/</id>
+    <published>2025-09-14T16:45:23Z</published>
+    <updated>2025-09-14T16:45:23Z</updated>
+    <summary type="text">This one explores some more distributions – Gamma, Chi-Squared, and Student’s t-distributions. Why?</summary>
+  </entry>
+  <entry>
+    <title>Uniform, Exponential, Beta &amp; Dirichlet</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-13-uniform-exponential-beta-dirichlet/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-13-uniform-exponential-beta-dirichlet/</id>
+    <published>2025-09-13T18:18:46Z</published>
+    <updated>2025-09-13T18:18:46Z</updated>
+    <summary type="text">This should conclude stuff from continuous distributions that I wanted to talk about.</summary>
+  </entry>
+  <entry>
+    <title>Advanced Methods for generating RVs</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-13-advanced-methods-for-generating-rvs/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-13-advanced-methods-for-generating-rvs/</id>
+    <published>2025-09-13T17:45:43Z</published>
+    <updated>2025-09-13T17:45:43Z</updated>
+    <summary type="text">While the Inverse Transform Sampling method provides a theoretical foundation for random sampling, its practical applicability is limited to distributions…</summary>
+  </entry>
+  <entry>
+    <title>Generating and Combining RVs</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-13-generating-and-combining-rvs/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-13-generating-and-combining-rvs/</id>
+    <published>2025-09-13T15:07:07Z</published>
+    <updated>2025-09-13T15:07:07Z</updated>
+    <summary type="text">An exposition (I love this word sm) into techniques of Inverse Transform Sampling and the algebra of random variables.</summary>
+  </entry>
+  <entry>
+    <title>A small introduction to Gaussian Processes</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-09-gaussian-processes/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-09-gaussian-processes/</id>
+    <published>2025-09-09T21:59:00Z</published>
+    <updated>2025-09-09T21:59:00Z</updated>
+    <summary type="text">Started with some Probability and Statistics; doing Gaussians now. This post is to go deep into Gaussian Processes.</summary>
+  </entry>
+  <entry>
+    <title>Gaussians 1</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-09-gaussians-1/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-09-gaussians-1/</id>
+    <published>2025-09-09T20:53:28Z</published>
+    <updated>2025-09-09T20:53:28Z</updated>
+    <summary type="text">Started with some Probability and Statistics; doing Gaussians now. This is an info dump.</summary>
+  </entry>
+  <entry>
+    <title>Fundamental Discrete Probability Distributions</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-07-fundamental-discrete-probability-distributions/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-07-fundamental-discrete-probability-distributions/</id>
+    <published>2025-09-07T14:58:39Z</published>
+    <updated>2025-09-07T14:58:39Z</updated>
+    <summary type="text">Like Foundations of Probability, I wanted to cover some more basics before Gaussians really quickly.</summary>
+  </entry>
+  <entry>
+    <title>Foundations of Probability</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-09-07-foundations-of-probability/"/>
+    <id>https://flightvin.github.io/blogs/2025-09-07-foundations-of-probability/</id>
+    <published>2025-09-07T14:22:05Z</published>
+    <updated>2025-09-07T14:22:05Z</updated>
+    <summary type="text">I want to cover like some basics of probability before I get into Gaussians. Saliently, this covers LLN and CLT.</summary>
+  </entry>
+  <entry>
+    <title>An Exposition on Rotations and Quaternions</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-08-24-an-exposition-on-rotations-and-quaternions/"/>
+    <id>https://flightvin.github.io/blogs/2025-08-24-an-exposition-on-rotations-and-quaternions/</id>
+    <published>2025-08-24T17:58:46Z</published>
+    <updated>2025-08-24T17:58:46Z</updated>
+    <summary type="text">I want to try and cover every other kinda trivial / small things related to matrices / LinAlg in this.</summary>
+  </entry>
+  <entry>
+    <title>Other important matrix bits</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-08-24-other-important-matrix-bits/"/>
+    <id>https://flightvin.github.io/blogs/2025-08-24-other-important-matrix-bits/</id>
+    <published>2025-08-24T16:01:38Z</published>
+    <updated>2025-08-24T16:01:38Z</updated>
+    <summary type="text">I want to try and cover every other kinda trivial / small things related to matrices / LinAlg in this.</summary>
+  </entry>
+  <entry>
+    <title>Ch1: Reliable, Scalable and Maintainable Apps</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-08-24-ch1-reliable-scalable-and-maintainable-apps/"/>
+    <id>https://flightvin.github.io/blogs/2025-08-24-ch1-reliable-scalable-and-maintainable-apps/</id>
+    <published>2025-08-24T14:54:54Z</published>
+    <updated>2025-08-24T14:54:54Z</updated>
+    <summary type="text">I’ve started reading DDIA! These are some short notes from Chapter 1.</summary>
+  </entry>
+  <entry>
+    <title>Matrix Decompositions 3</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-08-23-matrix-decompositions-3/"/>
+    <id>https://flightvin.github.io/blogs/2025-08-23-matrix-decompositions-3/</id>
+    <published>2025-08-23T15:25:24Z</published>
+    <updated>2025-08-23T15:25:24Z</updated>
+    <summary type="text">There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.</summary>
+  </entry>
+  <entry>
+    <title>Matrix Decompositions 2</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-08-19-matrix-decompositions-2/"/>
+    <id>https://flightvin.github.io/blogs/2025-08-19-matrix-decompositions-2/</id>
+    <published>2025-08-19T21:22:37Z</published>
+    <updated>2025-08-19T21:22:37Z</updated>
+    <summary type="text">There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.</summary>
+  </entry>
+  <entry>
+    <title>PCA, Spectral Clustering and t-SNE</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-21-pca-spectral-clustering-and-t-sne/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-21-pca-spectral-clustering-and-t-sne/</id>
+    <published>2025-07-21T21:41:56Z</published>
+    <updated>2025-07-21T21:41:56Z</updated>
+    <summary type="text">It’s a document on PCA, Spectral Clustering and t-SNE, duh? All of these are used to make sense of the structure of data. More importantly, all of these are…</summary>
+  </entry>
+  <entry>
+    <title>Matrix Decompositions 1</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-17-matrix-decompositions-1/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-17-matrix-decompositions-1/</id>
+    <published>2025-07-17T19:40:34Z</published>
+    <updated>2025-07-17T19:40:34Z</updated>
+    <summary type="text">There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.</summary>
+  </entry>
+  <entry>
+    <title>I went viral on Twitter</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-15-i-went-viral-on-twitter/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-15-i-went-viral-on-twitter/</id>
+    <published>2025-07-15T20:38:54Z</published>
+    <updated>2025-07-15T20:38:54Z</updated>
+    <summary type="text">I also want to flex here, so – I got the gold medal for the highest GPA at IIIT. Here’s a very nice picture from the event.</summary>
+  </entry>
+  <entry>
+    <title>I earn now, woohoo!</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-15-i-earn-now-woohoo/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-15-i-earn-now-woohoo/</id>
+    <published>2025-07-15T20:21:48Z</published>
+    <updated>2025-07-15T20:21:48Z</updated>
+    <summary type="text">And, I’ve decided to buy this domain. Gonna port stuff over from my GitHub page.</summary>
+  </entry>
+  <entry>
+    <title>Trying to Teach Freshmen Robotics 2</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-2/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-2/</id>
+    <published>2025-02-28T20:49:59Z</published>
+    <updated>2025-02-28T20:49:59Z</updated>
+    <summary type="text">Find week 1 at Trying to Teach Freshmen Robotics 1.</summary>
+  </entry>
+  <entry>
+    <title>Enhancing the GFS</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/</id>
+    <published>2024-12-29T20:47:18Z</published>
+    <updated>2024-12-29T20:47:18Z</updated>
+    <summary type="text">With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.</summary>
+  </entry>
+  <entry>
+    <title>Trying to Teach Freshmen Robotics 1</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-1/"/>
+    <id>https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-1/</id>
+    <published>2024-12-25T20:44:34Z</published>
+    <updated>2024-12-25T20:44:34Z</updated>
+    <summary type="text">I recently undertook the task of introducing a bunch of freshmen to robotics. I’ll keep updating this as they progress.</summary>
+  </entry>
+</feed>

@@ -2,9 +2,10 @@
 """Rebuild the site's crawler-facing files from the page and its data.
 
 Writes:
-  sitemap.xml  every public page, with last-modified dates (for search engines)
-  llms.txt     a Markdown summary of the site (for AI agents; see llmstxt.org)
-  index.html   plain-HTML <noscript> copies of the papers and projects, which the
+  sitemap.xml      every public page, with last-modified dates (for search engines)
+  llms.txt         a Markdown summary of the site (for AI agents; see llmstxt.org)
+  blogs/feed.xml   an Atom feed of the blog, with one-line summaries (for feed readers and agents)
+  index.html       plain-HTML <noscript> copies of the papers and projects, which the
                page otherwise renders with JavaScript that most AI crawlers never run
 
 Run after changing index.html, data/*.js or any blog post:
@@ -21,6 +22,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://flightvin.github.io'
+FEED_URL = SITE + '/blogs/feed.xml'
+FEED_LINK = f'<link rel="alternate" type="application/atom+xml" title="Vineeth\'s blog" href="{FEED_URL}">'
 
 
 # ---------------------------------------------------------------- helpers
@@ -85,12 +88,13 @@ def blog_posts():
         posts.append({
             'slug': page.parent.name,
             'title': strip_tags(re.search(r'<h1 class="blog-title">(.*?)</h1>', text, re.S).group(1)),
+            'datetime': re.search(r'<time datetime="([^"]+)"', text).group(1),
             'date': re.search(r'<time datetime="([^"]+)"', text).group(1)[:10],
             'description': html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text).group(1)),
             'url': f'{SITE}/blogs/{page.parent.name}/',
             'path': f'blogs/{page.parent.name}/index.html',
         })
-    return sorted(posts, key=lambda p: (p['date'], p['slug']), reverse=True)
+    return sorted(posts, key=lambda p: (p['datetime'], p['slug']), reverse=True)
 
 
 def homepage(index):
@@ -163,10 +167,49 @@ def build_llms(home, papers, projects, posts):
     out += ['', '## Service and teaching', '']
     for title, lines in home['misc']:
         out.append(f'- {title}: ' + '; '.join(lines))
-    out += ['', '## Blog', '', f'All posts: {SITE}/blogs/', '']
+    out += ['', '## Blog', '', f'All posts: {SITE}/blogs/ (Atom feed: {FEED_URL})', '']
     for post in posts:
         out.append(f'- [{post["title"]}]({post["url"]}) ({post["date"]}): {post["description"]}')
     return '\n'.join(out) + '\n'
+
+
+def build_feed(posts):
+    """Atom feed. Dates come from the posts themselves (not git), so the file only changes with the content."""
+    def stamp(value):                                    # post times carry no zone; publish them as UTC
+        return value if re.search(r'(Z|[+-]\d\d:\d\d)$', value) else value + 'Z'
+    entries = []
+    for post in posts:
+        entries.append(
+            '  <entry>\n'
+            f'    <title>{html.escape(post["title"], quote=False)}</title>\n'
+            f'    <link rel="alternate" type="text/html" href="{post["url"]}"/>\n'
+            f'    <id>{post["url"]}</id>\n'
+            f'    <published>{stamp(post["datetime"])}</published>\n'
+            f'    <updated>{stamp(post["datetime"])}</updated>\n'
+            f'    <summary type="text">{html.escape(post["description"], quote=False)}</summary>\n'
+            '  </entry>')
+    newest = stamp(max(post['datetime'] for post in posts))
+    return ('<?xml version="1.0" encoding="utf-8"?>\n'
+            '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">\n'
+            "  <title>Vineeth's blog</title>\n"
+            "  <subtitle>Vineeth Bhat's notes on linear algebra, probability, statistics and systems.</subtitle>\n"
+            f'  <link rel="self" type="application/atom+xml" href="{FEED_URL}"/>\n'
+            f'  <link rel="alternate" type="text/html" href="{SITE}/blogs/"/>\n'
+            f'  <id>{SITE}/blogs/</id>\n'
+            f'  <updated>{newest}</updated>\n'
+            f'  <author>\n    <name>Vineeth Bhat</name>\n    <uri>{SITE}/</uri>\n  </author>\n'
+            f'  <icon>{SITE}/images/favicon/apple-touch-icon.png</icon>\n'
+            + '\n'.join(entries) + '\n</feed>\n')
+
+
+def with_feed_link(text):
+    """Feed readers find the feed from any page via this <link> right after the canonical one."""
+    if FEED_LINK in text:
+        return text
+    match = re.search(r'( *)<link rel="canonical" href="[^"]*">\n', text)
+    if not match:
+        sys.exit('build_seo: a page has no canonical link to place the feed link after')
+    return text[:match.end()] + match.group(1) + FEED_LINK + '\n' + text[match.end():]
 
 
 def build_sitemap(posts):
@@ -186,8 +229,14 @@ def main(argv):
     projects = load_js_array('data/projects.js', 'projectsData')
     posts = blog_posts()
 
+    feed_new = build_feed(posts)
+    pages = ['blogs/index.html'] + [post['path'] for post in posts]      # pages other than the homepage
+    pages_old = {rel: read(rel) for rel in pages}
+    pages_new = {rel: with_feed_link(text) for rel, text in pages_old.items()}
+
     index_old = read('index.html')
-    index_new = fill_marker(index_old, 'papers', papers_noscript(papers))
+    index_new = with_feed_link(index_old)
+    index_new = fill_marker(index_new, 'papers', papers_noscript(papers))
     index_new = fill_marker(index_new, 'projects', projects_noscript(projects))
     llms_new = build_llms(homepage(index_new), papers, projects, posts)
 
@@ -197,19 +246,29 @@ def main(argv):
         llms_path = ROOT / 'llms.txt'
         llms_old = llms_path.read_text(encoding='utf-8') if llms_path.exists() else ''
         undated = lambda s: re.sub(r'\s*<lastmod>[^<]*</lastmod>', '', s)
+        feed_path = ROOT / 'blogs' / 'feed.xml'
+        feed_old = feed_path.read_text(encoding='utf-8') if feed_path.exists() else ''
         stale = [name for name, old, new in (('index.html', index_old, index_new), ('llms.txt', llms_old, llms_new),
-                                             ('sitemap.xml', undated(sitemap_old), undated(build_sitemap(posts))))
+                                             ('sitemap.xml', undated(sitemap_old), undated(build_sitemap(posts))),
+                                             ('blogs/feed.xml', feed_old, feed_new))
                  if old != new]
+        stale += [rel for rel in pages if pages_old[rel] != pages_new[rel]]
         if stale:
             print('Stale: ' + ', '.join(stale) + '. Run: python3 tools/build_seo.py')
             return 1
-        print(f'Up to date: sitemap.xml ({len(posts) + 3} URLs), llms.txt, index.html noscript copies.')
+        print(f'Up to date: sitemap.xml ({len(posts) + 3} URLs), llms.txt, blogs/feed.xml ({len(posts)} posts), '
+              'noscript copies and feed links.')
         return 0
 
+    for rel, text in pages_new.items():
+        if text != pages_old[rel]:
+            (ROOT / rel).write_text(text, encoding='utf-8')
     (ROOT / 'index.html').write_text(index_new, encoding='utf-8')     # before dating the homepage
+    (ROOT / 'blogs' / 'feed.xml').write_text(feed_new, encoding='utf-8')
     (ROOT / 'llms.txt').write_text(llms_new, encoding='utf-8')
     (ROOT / 'sitemap.xml').write_text(build_sitemap(posts), encoding='utf-8')
-    print(f'Wrote sitemap.xml ({len(posts) + 3} URLs), llms.txt and the noscript copies in index.html.')
+    print(f'Wrote sitemap.xml ({len(posts) + 3} URLs), llms.txt, blogs/feed.xml ({len(posts)} posts), '
+          'and the noscript copies and feed links in the pages.')
     return 0
 
 
