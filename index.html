@@ -120,8 +120,10 @@
 
               <!-- Category Filters -->
               <div class="filter-container">
-                <span class="filter-hint" style="font-size: 12px; font-family: var(--font-family); color: var(--text-color);">Salient papers are <span class="highlight">highlighted</span>.</span>
-                <a href="javascript:void(0)" class="filter-link active" onclick="filterCategory('all', this)">All</a>
+                <span id="filter-hint" class="filter-hint" style="font-size: 12px; font-family: var(--font-family); color: var(--text-color);">Showing salient papers.</span>
+                <a href="javascript:void(0)" class="filter-link active" onclick="filterCategory('highlighted', this)">Highlighted</a>
+                <span class="filter-separator">/</span>
+                <a href="javascript:void(0)" class="filter-link" onclick="filterCategory('all', this)">All</a>
                 <span class="filter-separator">/</span>
                 <a href="javascript:void(0)" class="filter-link" onclick="filterCategory('robotics', this)">Robotics</a>
                 <span class="filter-separator">/</span>
@@ -381,9 +383,18 @@
         buttons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
 
+        // In the Highlighted view every paper is salient, so the yellow carries no information: drop it there.
+        const onlyHighlighted = category === 'highlighted';
+        document.getElementById('papers-container').classList.toggle('highlighted-only', onlyHighlighted);
+        document.getElementById('filter-hint').innerHTML = onlyHighlighted
+          ? 'Showing salient papers.'
+          : 'Salient papers are <span class="highlight">highlighted</span>.';
+
         const rows = document.querySelectorAll('.paper-row');
         rows.forEach(row => {
-          const match = category === 'all' || (row.getAttribute('data-categories') || '').split(' ').includes(category);
+          const match = category === 'all'
+            || (onlyHighlighted && row.classList.contains('highlighted-paper'))
+            || (row.getAttribute('data-categories') || '').split(' ').includes(category);
           if (match) {
             row.classList.remove('hidden-paper');
           } else {
@@ -397,6 +408,7 @@
         if (typeof papersData === 'undefined') return;
 
         const counts = {
+          highlighted: papersData.filter(paper => paper.highlight).length,
           all: papersData.length,
           robotics: 0,
           'ai-safety': 0
@@ -421,7 +433,8 @@
             const count = counts[catName] !== undefined ? counts[catName] : 0;
             
             let label = '';
-            if (catName === 'all') label = 'All';
+            if (catName === 'highlighted') label = 'Highlighted';
+            else if (catName === 'all') label = 'All';
             else if (catName === 'robotics') label = 'Robotics';
             else if (catName === 'ai-safety') label = 'AI safety';
             else {
@@ -524,6 +537,8 @@
           renderPapers(papersData);
           updateCategoryCounters();
           initAbstractToggles();
+          // Default view: highlighted papers only. Applied after initAbstractToggles, which needs every row visible to measure it.
+          filterCategory('highlighted', document.querySelector(".filter-link[onclick*=\"'highlighted'\"]"));
         }
         if (typeof projectsData !== 'undefined') {
           renderProjects(projectsData);

@@ -125,6 +125,11 @@ span.highlight {
   background-color: var(--highlight-bg) !important;
 }
 
+/* Highlighted-only view: no yellow, since every visible paper is salient */
+.highlighted-only .highlighted-paper {
+  background-color: transparent !important;
+}
+
 /* Theme Toggle Button */
 .theme-toggle-btn {
   background: none;
@@ -317,6 +322,10 @@ span.highlight {
 
 .highlighted-paper .abstract-container.collapsed .abstract-toggle-more {
   background: linear-gradient(to right, transparent, var(--highlight-bg) 25%, var(--highlight-bg));
+}
+
+.highlighted-only .highlighted-paper .abstract-container.collapsed .abstract-toggle-more {
+  background: linear-gradient(to right, transparent, var(--bg-color) 25%, var(--bg-color));
 }
 
 .abstract-toggle-more:hover {
