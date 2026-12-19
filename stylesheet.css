@@ -32,6 +32,32 @@ a {
   transition: color 0.2s ease;
 }
 
+/* Buttons that look like links (filters, cite, more/less, older news) */
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--link-color);
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.link-button:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 a:focus,
 a:hover {
   color: var(--link-hover);
@@ -214,7 +240,6 @@ span.highlight {
   border-radius: 3px;
   color: var(--text-color);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  outline: none;
 }
 
 .copy-btn:hover {

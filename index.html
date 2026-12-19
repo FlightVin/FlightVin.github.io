@@ -110,6 +110,7 @@
   </head>
 
   <body>
+    <main>
     <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
       <tbody>
         <tr style="padding:0px">
@@ -120,9 +121,9 @@
               <tbody>
                 <tr style="padding:0px">
                   <td class="bio-text" style="padding:2.5%;width:63%;vertical-align:middle">
-                    <p class="name" style="text-align: center;">
+                    <h1 class="name" style="text-align: center;">
                       Vineeth Bhat
-                    </p>
+                    </h1>
                     <p>
                       First-year <a href="https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters">MSML (thesis)</a> at <a href="https://www.ml.cmu.edu/">CMU MLD</a> (Fall 2026) advised by Prof. <a href="https://msimchowitz.github.io/">Max Simchowitz</a>. I love getting email and am echoing a standing invitation to get in touch if you, too, treat <i>deep learning</i> and <i>reinforcement learning</i> in foundation models as a soft science: deeply understanding pre- and post-training dynamics.
                     </p>
@@ -141,7 +142,7 @@
                   </td>
                   <td class="bio-photo" style="padding:2.5%;width:37%;max-width:37%">
                     <a href="images/vineeth-bhat.jpeg">
-                      <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="images/vineeth-bhat.jpeg" class="hoverZoomLink">
+                      <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="Vineeth Bhat" src="images/vineeth-bhat.jpeg" class="hoverZoomLink">
                     </a>
                   </td>
                 </tr>
@@ -150,11 +151,11 @@
 
             <!-- News Section -->
             <details open style="margin-bottom: 24px;">
-              <summary style="cursor: pointer; padding: 16px; outline: none;">
+              <summary style="cursor: pointer; padding: 16px;">
                 <h2 id="news" style="display: inline-block; margin: 0;">News</h2>
               </summary>
               <div style="padding: 0 16px;">
-                <ul class="news-list" style="padding-left: 20px; margin-top: 8px; line-height: 1.6;">
+                <ul id="news-list" class="news-list" style="padding-left: 20px; margin-top: 8px; line-height: 1.6;">
                   <li><strong class="news-date">[Aug 2026]</strong> Starting my <a href="https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters">MS in ML (advanced study)</a> at the <a href="https://www.ml.cmu.edu/">CMU Machine Learning Department</a>.</li>
                   <li><strong class="news-date">[Aug 2025]</strong> Our paper <a href="https://object-react.github.io/">ObjectReact</a> is accepted to <a href="https://2025.corl.org/">CoRL 2025</a> in Seoul, Korea.</li>
                   <li><strong class="news-date">[Jul 2025]</strong> Graduated from <a href="https://www.iiit.ac.in/">IIIT Hyderabad</a> with an undergrad in CS and as the <a href="https://www.thehindu.com/education/colleges/iiit-hyderabad-24th-convocation-2025-529-graduates-gold-medal-awards-and-new-director-announced/article69810924.ece">Institute Gold Medalist</a>.</li>
@@ -163,7 +164,7 @@
                   <li><strong class="news-date">[Jan 2025]</strong> Research I contributed to as a <a href="https://sparai.org/">SPAR mentee</a> is accepted as an oral to <a href="https://iclr.cc/Conferences/2025">ICLR 2025</a>, in Singapore!</li>
                 </ul>
                 <div style="padding-left: 20px; margin-top: 6px;">
-                  <a href="javascript:void(0)" id="news-toggle-btn" class="news-toggle-link" onclick="toggleNews()">older news ▾</a>
+                  <button type="button" id="news-toggle-btn" class="link-button news-toggle-link" aria-expanded="false" aria-controls="news-list" onclick="toggleNews()">older news <span aria-hidden="true">▾</span></button>
                 </div>
               </div>
             </details>
@@ -171,20 +172,20 @@
 
             <!-- Research & Publications Section -->
             <details open style="margin-bottom: 24px;">
-              <summary style="cursor: pointer; padding: 16px; outline: none;">
+              <summary style="cursor: pointer; padding: 16px;">
                 <h2 id="publications" style="display: inline-block; margin: 0;">Research</h2>
               </summary>
 
               <!-- Category Filters -->
-              <div class="filter-container">
+              <div class="filter-container" role="group" aria-label="Filter papers">
                 <span id="filter-hint" class="filter-hint" style="font-size: 12px; font-family: var(--font-family); color: var(--text-color);">Showing salient papers.</span>
-                <a href="javascript:void(0)" class="filter-link active" onclick="filterCategory('salient', this)">Salient</a>
+                <button type="button" class="link-button filter-link active" aria-pressed="true" onclick="filterCategory('salient', this)">Salient</button>
                 <span class="filter-separator">/</span>
-                <a href="javascript:void(0)" class="filter-link" onclick="filterCategory('all', this)">All</a>
+                <button type="button" class="link-button filter-link" aria-pressed="false" onclick="filterCategory('all', this)">All</button>
                 <span class="filter-separator">/</span>
-                <a href="javascript:void(0)" class="filter-link" onclick="filterCategory('robotics', this)">Robotics</a>
+                <button type="button" class="link-button filter-link" aria-pressed="false" onclick="filterCategory('robotics', this)">Robotics</button>
                 <span class="filter-separator">/</span>
-                <a href="javascript:void(0)" class="filter-link" onclick="filterCategory('ai-safety', this)">AI safety</a>
+                <button type="button" class="link-button filter-link" aria-pressed="false" onclick="filterCategory('ai-safety', this)">AI safety</button>
               </div>
 
               <table class="papers-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
@@ -196,7 +197,7 @@
 
             <!-- Projects Section -->
             <details style="margin-bottom: 24px;">
-              <summary style="cursor: pointer; padding: 16px; outline: none;">
+              <summary style="cursor: pointer; padding: 16px;">
                 <h2 id="projects" style="display: inline-block; margin: 0;">Projects</h2>
               </summary>
               <div class="filter-container"><span class="filter-hint" style="font-size: 12px; font-family: var(--font-family); color: var(--text-color);">Engineering projects outside my research.</span></div>
@@ -207,7 +208,7 @@
 
             <!-- Miscellanea Section -->
             <details open style="margin-bottom: 24px;">
-              <summary style="cursor: pointer; padding: 16px; outline: none;">
+              <summary style="cursor: pointer; padding: 16px;">
                 <h2 id="misc" style="display: inline-block; margin: 0;">Miscellanea</h2>
               </summary>
 
@@ -250,6 +251,8 @@
       </tbody>
     </table>
 
+    </main>
+
     <!-- Publications Data -->
     <script src="data/papers.js"></script>
     <!-- Projects Data -->
@@ -283,20 +286,20 @@
           const mediaCol = `
             <td class="paper-media" style="padding:16px;width:20%;vertical-align:middle">
               <div class="one paper-preview">
-                <div class="two">
+                <div class="two" aria-hidden="true">
                   ${videoHtml}
                 </div>
-                <img src="${paper.imageSrc}" width="160" alt="${paper.title}">
+                <img src="${paper.imageSrc}" width="160" alt="">
               </div>
             </td>
           `;
 
           // Format Links with "cite" toggle
-          const linksList = (paper.links || []).map(link => 
-            `<a href="${link.url}">${link.label}</a>`
+          const linksList = (paper.links || []).map(link =>
+            `<a href="${link.url}" aria-label="${link.label}: ${paper.title.replace(/"/g, '&quot;')}">${link.label}</a>`
           );
           if (paper.bibtex) {
-            linksList.push(`<a href="javascript:void(0)" onclick="toggleBibTeX('bib-${i}')">cite</a>`);
+            linksList.push(`<button type="button" class="link-button" aria-expanded="false" aria-controls="bib-${i}" onclick="toggleBibTeX('bib-${i}', this)">cite</button>`);
           }
           const linksHtml = linksList.join(' / ');
 
@@ -311,7 +314,7 @@
               <div id="bib-${i}" class="bibtex-block" style="display:none; margin-top:10px;">
                 <pre style="background:var(--bibtex-bg, #f4f4f4); padding:10px; border-radius:5px; font-size:11px; overflow-x:auto; position:relative; white-space:pre-wrap; word-wrap:break-word; border:1px solid var(--border-color, #e0e0e0); color:var(--text-color, #333);">
 <code id="code-bib-${i}">${bibtexEscaped}</code>
-<button onclick="copyBibTeX('bib-${i}')" class="copy-btn">Copy</button>
+<button type="button" onclick="copyBibTeX('bib-${i}')" class="copy-btn" aria-live="polite">Copy</button>
                 </pre>
               </div>
             `;
@@ -356,8 +359,8 @@
               <p></p>
               <div class="abstract-container collapsed">
                 <span class="abstract-text">${paper.description}</span>
-                <a href="javascript:void(0)" class="abstract-toggle-more" onclick="toggleAbstract(this)">(more)</a>
-                <a href="javascript:void(0)" class="abstract-toggle-less" onclick="toggleAbstract(this)" style="display: none;">(less)</a>
+                <button type="button" class="link-button abstract-toggle-more" aria-label="Show more of the summary" onclick="toggleAbstract(this)">(more)</button>
+                <button type="button" class="link-button abstract-toggle-less" aria-label="Show less of the summary" onclick="toggleAbstract(this)" style="display: none;">(less)</button>
               </div>
             </td>
           `;
@@ -377,8 +380,8 @@
           const card = document.createElement('div');
           card.className = 'project-card';
 
-          const linksList = (project.links || []).map(link => 
-            `<a href="${link.url}">${link.label}</a>`
+          const linksList = (project.links || []).map(link =>
+            `<a href="${link.url}" aria-label="${link.label}: ${project.title.replace(/"/g, '&quot;')}">${link.label}</a>`
           );
           const linksHtml = linksList.join(' / ');
 
@@ -396,13 +399,11 @@
       }
 
       // Toggle BibTeX block visibility
-      function toggleBibTeX(id) {
+      function toggleBibTeX(id, button) {
         const el = document.getElementById(id);
-        if (el.style.display === 'none') {
-          el.style.display = 'block';
-        } else {
-          el.style.display = 'none';
-        }
+        const opening = el.style.display === 'none';
+        el.style.display = opening ? 'block' : 'none';
+        if (button) button.setAttribute('aria-expanded', opening ? 'true' : 'false');
       }
 
       // Copy BibTeX to clipboard with style feedback
@@ -435,8 +436,12 @@
       // Interactive Category Filtering (Instant)
       function filterCategory(category, button) {
         const buttons = document.querySelectorAll('.filter-link');
-        buttons.forEach(btn => btn.classList.remove('active'));
+        buttons.forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-pressed', 'false');
+        });
         button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
 
         // In the Salient view every paper is salient, so the yellow carries no information: drop it there.
         const onlyHighlighted = category === 'salient';
@@ -522,10 +527,12 @@
           const isCollapsed = newsList.classList.contains('collapsed');
           if (isCollapsed) {
             newsList.classList.remove('collapsed');
-            toggleBtn.innerHTML = 'less ▴';
+            toggleBtn.innerHTML = 'less <span aria-hidden="true">▴</span>';
+            toggleBtn.setAttribute('aria-expanded', 'true');
           } else {
             newsList.classList.add('collapsed');
-            toggleBtn.innerHTML = 'older news ▾';
+            toggleBtn.innerHTML = 'older news <span aria-hidden="true">▾</span>';
+            toggleBtn.setAttribute('aria-expanded', 'false');
           }
         }
       }
@@ -545,11 +552,13 @@
           container.classList.add('expanded');
           moreBtn.style.display = 'none';
           lessBtn.style.display = 'inline';
+          lessBtn.focus();
         } else {
           container.classList.remove('expanded');
           container.classList.add('collapsed');
           moreBtn.style.display = 'inline-block';
           lessBtn.style.display = 'none';
+          moreBtn.focus();
         }
       }
 
