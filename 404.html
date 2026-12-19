@@ -8,6 +8,15 @@
     <meta name="color-scheme" content="only light">
     <meta name="robots" content="noindex">
     <!-- Served by GitHub Pages at any missing path, so every URL here is root-absolute -->
+    <script>
+      // GitHub Pages cannot send real redirects, so send people with an old link to where the file moved.
+      // Search engines still see a 404 for the old address and simply drop it.
+      (function () {
+        var moved = { '/data/resume.pdf': '/data/Vineeth_Bhat_Resume.pdf' };
+        var target = moved[window.location.pathname];
+        if (target) window.location.replace(target);
+      })();
+    </script>
     <link rel="shortcut icon" href="/images/favicon/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="/images/favicon/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">

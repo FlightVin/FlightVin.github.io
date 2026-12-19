@@ -309,11 +309,13 @@
           }
 
           const mediaCol = `
-            <td class="paper-media" style="padding:20px 16px;width:20%;vertical-align:top">
-              <div class="thumb-frame">
-                <img src="${paper.imageSrc}" width="160" height="100" alt="" loading="lazy">
-                ${videoHtml}
-              </div>
+            <td class="paper-media" style="padding:20px 16px;width:200px;vertical-align:top">
+              <a class="thumb-link" href="${paper.titleUrl}" tabindex="-1" aria-hidden="true">
+                <div class="thumb-frame">
+                  <img src="${paper.imageSrc}" width="200" height="125" alt="" loading="lazy">
+                  ${videoHtml}
+                </div>
+              </a>
             </td>
           `;
 
@@ -368,7 +370,7 @@
 
           // Descriptions and Meta Content Column
           const contentCol = `
-            <td class="paper-body" style="padding:20px;width:75%;vertical-align:top">
+            <td class="paper-body" style="padding:20px;vertical-align:top">
               <a href="${paper.titleUrl}">
                 <span class="papertitle">${paper.title}</span>
               </a>
@@ -408,9 +410,11 @@
 
           const mediaHtml = project.imageSrc ? `
             <div class="project-media">
-              <div class="thumb-frame">
-                <img src="${project.imageSrc}" width="160" height="100" alt="${(project.imageAlt || '').replace(/"/g, '&quot;')}" loading="lazy">
-              </div>
+              <a class="thumb-link" href="${project.imageSrc}" target="_blank" rel="noopener" title="Open the full diagram">
+                <div class="thumb-frame">
+                  <img src="${project.imageSrc}" width="200" height="125" alt="${(project.imageAlt || '').replace(/"/g, '&quot;')} (opens the full diagram)" loading="lazy">
+                </div>
+              </a>
             </div>` : '';
 
           card.innerHTML = `

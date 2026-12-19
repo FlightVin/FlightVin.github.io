@@ -1,33 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="GFS architecture: a client talks to the master for metadata and to replicated chunkservers for data">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Architecture of the GFS implementation: a client library, a master holding the namespace, chunk locations, versions and leases, operation log, garbage collection and re-replication, and three chunkservers where a primary runs two-phase commit with its secondaries for exactly-once record appends">
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #222; }
+    .t { font-size: 27px; font-weight: 700; }
+    .b { font-size: 22px; font-weight: 700; }
+    .s { font-size: 18px; fill: #555; }
+    .l { font-size: 18px; fill: #444; }
+    .lr { font-size: 18px; fill: #C41230; }
+    .lb { font-size: 18px; fill: #2f6db5; }
+    .box { fill: #f8f9fb; stroke: #4a4a4a; stroke-width: 2.5; }
+    .key { fill: #fff7f8; stroke: #C41230; stroke-width: 3.5; }
+    .chunk { fill: #ffffff; stroke: #8a8f98; stroke-width: 2; }
+    .note { fill: #fffdf7; stroke: #b9a774; stroke-width: 2; stroke-dasharray: 8 6; }
+    .ln { fill: none; stroke: #444; stroke-width: 2.6; }
+    .dash { fill: none; stroke: #8a8f98; stroke-width: 2.4; stroke-dasharray: 9 7; }
+    .red { fill: none; stroke: #C41230; stroke-width: 3; }
+    .blue { fill: none; stroke: #2f6db5; stroke-width: 3; }
+  </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#444"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a8f98"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C41230"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6db5"/></marker>
   </defs>
-  <rect width="320" height="200" fill="#fff"/>
-  <g font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#222">
-    <!-- client and master -->
-    <rect x="18" y="18" width="104" height="44" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="70" y="46">Client</text>
-    <rect x="18" y="128" width="104" height="54" rx="5" fill="#fff" stroke="#C41230" stroke-width="2.5"/>
-    <text x="70" y="153">Master</text>
-    <rect x="36" y="161" width="68" height="13" rx="2" fill="#f3f3f3" stroke="#999" stroke-width="1.2"/>
-    <!-- chunkservers -->
-    <rect x="190" y="18" width="112" height="40" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="246" y="44">Primary</text>
-    <rect x="190" y="82" width="112" height="40" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="246" y="108">Replica</text>
-    <rect x="190" y="146" width="112" height="40" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="246" y="172">Replica</text>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+
+  <!-- Client -->
+  <rect class="box" x="60" y="80" width="300" height="182" rx="12"/>
+  <text class="t" x="210" y="140" text-anchor="middle">Client</text>
+  <text class="s" x="210" y="178" text-anchor="middle">application +</text>
+  <text class="s" x="210" y="204" text-anchor="middle">GFS client library</text>
+  <text class="s" x="210" y="236" text-anchor="middle">(Go, gRPC)</text>
+
+  <!-- Master -->
+  <rect class="key" x="520" y="60" width="1020" height="330" rx="14"/>
+  <text class="t" x="548" y="104">Master</text>
+  <text class="s" x="660" y="104">single coordinator · metadata only, no file data</text>
+  <g>
+    <rect class="box" x="548" y="128" width="304" height="96" rx="9"/>
+    <text class="b" x="700" y="168" text-anchor="middle">Namespace</text>
+    <text class="s" x="700" y="200" text-anchor="middle">file → chunk handles</text>
+    <rect class="box" x="878" y="128" width="304" height="96" rx="9"/>
+    <text class="b" x="1030" y="168" text-anchor="middle">Chunk locations</text>
+    <text class="s" x="1030" y="200" text-anchor="middle">chunk → replicas</text>
+    <rect class="box" x="1208" y="128" width="304" height="96" rx="9"/>
+    <text class="b" x="1360" y="168" text-anchor="middle">Versions &amp; leases</text>
+    <text class="s" x="1360" y="200" text-anchor="middle">stale replica detection</text>
+    <rect class="box" x="548" y="250" width="304" height="96" rx="9"/>
+    <text class="b" x="700" y="290" text-anchor="middle">Operation log</text>
+    <text class="s" x="700" y="322" text-anchor="middle">+ checkpoints</text>
+    <rect class="box" x="878" y="250" width="304" height="96" rx="9"/>
+    <text class="b" x="1030" y="290" text-anchor="middle">Garbage collection</text>
+    <text class="s" x="1030" y="322" text-anchor="middle">lazy chunk deletion</text>
+    <rect class="box" x="1208" y="250" width="304" height="96" rx="9"/>
+    <text class="b" x="1360" y="290" text-anchor="middle">Re-replication</text>
+    <text class="s" x="1360" y="322" text-anchor="middle">on chunkserver failure</text>
   </g>
-  <g fill="none" stroke="#555" stroke-width="2">
-    <!-- metadata lookup -->
-    <line x1="58" y1="62" x2="58" y2="126" marker-end="url(#a)"/>
-    <line x1="82" y1="128" x2="82" y2="64" marker-end="url(#a)"/>
-    <!-- data path -->
-    <line x1="122" y1="34" x2="188" y2="34" marker-end="url(#a)"/>
-    <!-- replication -->
-    <polyline points="302,38 314,38 314,166 304,166" marker-end="url(#a)"/>
-    <line x1="314" y1="102" x2="304" y2="102" marker-end="url(#a)"/>
-    <!-- heartbeats -->
-    <line x1="122" y1="166" x2="188" y2="166" stroke-dasharray="4 4" stroke="#999"/>
+
+  <!-- Client <-> master metadata RPCs -->
+  <line class="ln" x1="362" y1="140" x2="516" y2="140" marker-end="url(#ak)"/>
+  <text class="l" x="440" y="128" text-anchor="middle">file, chunk index</text>
+  <line class="ln" x1="516" y1="212" x2="364" y2="212" marker-end="url(#ak)"/>
+  <text class="l" x="440" y="240" text-anchor="middle">handle, replicas</text>
+
+  <!-- Chunkservers -->
+  <g>
+    <rect class="box" x="520" y="560" width="320" height="340" rx="14"/>
+    <text class="b" x="544" y="600">Chunkserver A</text>
+    <text class="lr" x="544" y="628">primary · holds lease</text>
+    <rect class="box" x="870" y="560" width="320" height="340" rx="14"/>
+    <text class="b" x="894" y="600">Chunkserver B</text>
+    <text class="s" x="894" y="628">secondary</text>
+    <rect class="box" x="1220" y="560" width="320" height="340" rx="14"/>
+    <text class="b" x="1244" y="600">Chunkserver C</text>
+    <text class="s" x="1244" y="628">secondary</text>
+  </g>
+  <g>
+    <rect class="chunk" x="544" y="652" width="272" height="48" rx="6"/><text class="l" x="562" y="683">chunk 2f · v7</text>
+    <rect class="chunk" x="544" y="710" width="272" height="48" rx="6"/><text class="l" x="562" y="741">chunk 31 · v3</text>
+    <rect class="chunk" x="544" y="768" width="272" height="48" rx="6"/><text class="l" x="562" y="799">chunk 4a · v12</text>
+    <text class="s" x="680" y="862" text-anchor="middle">checksummed blocks</text>
+    <rect class="chunk" x="894" y="652" width="272" height="48" rx="6"/><text class="l" x="912" y="683">chunk 2f · v7</text>
+    <rect class="chunk" x="894" y="710" width="272" height="48" rx="6"/><text class="l" x="912" y="741">chunk 4a · v12</text>
+    <rect class="chunk" x="894" y="768" width="272" height="48" rx="6"/><text class="l" x="912" y="799">chunk 58 · v1</text>
+    <text class="s" x="1030" y="862" text-anchor="middle">checksummed blocks</text>
+    <rect class="chunk" x="1244" y="652" width="272" height="48" rx="6"/><text class="l" x="1262" y="683">chunk 2f · v7</text>
+    <rect class="chunk" x="1244" y="710" width="272" height="48" rx="6"/><text class="l" x="1262" y="741">chunk 31 · v3</text>
+    <rect class="chunk" x="1244" y="768" width="272" height="48" rx="6"/><text class="l" x="1262" y="799">chunk 58 · v1</text>
+    <text class="s" x="1380" y="862" text-anchor="middle">checksummed blocks</text>
+  </g>
+
+  <!-- Heartbeats and leases (master <-> chunkservers) -->
+  <line class="dash" x1="600" y1="394" x2="600" y2="556" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <line class="dash" x1="950" y1="394" x2="950" y2="556" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <line class="dash" x1="1300" y1="394" x2="1300" y2="556" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <text class="l" x="612" y="430">heartbeats · lease grants</text>
+
+  <!-- Two-phase commit for exactly-once append (primary <-> secondaries) -->
+  <path class="red" d="M790 556 Q 950 470 1110 556" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="red" d="M812 556 Q 1135 410 1458 556" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text class="lr" x="1120" y="458" text-anchor="middle">2PC: prepare → ready → commit → done</text>
+
+  <!-- Data push from client to primary, pipelined to secondaries -->
+  <polyline class="blue" points="210,264 210,310 440,310 440,600 516,600" marker-end="url(#ab)"/>
+  <text class="lb" x="325" y="300" text-anchor="middle">data push</text>
+  <polyline class="blue" points="700,904 700,945 1010,945 1010,906" marker-end="url(#ab)"/>
+  <polyline class="blue" points="1050,904 1050,968 1360,968 1360,906" marker-end="url(#ab)"/>
+  <text class="lb" x="870" y="990" text-anchor="middle">data pipelined to replicas</text>
+
+  <!-- Ack back to the client once the append is committed everywhere -->
+  <polyline class="red" points="516,860 480,860 480,282 330,282 330,266" marker-end="url(#ar)"/>
+  <text class="lr" x="405" y="276" text-anchor="middle">ack</text>
+
+  <!-- Exactly-once callout -->
+  <rect class="note" x="60" y="380" width="340" height="262" rx="12"/>
+  <text class="b" x="84" y="422" fill="#C41230">Exactly-once append</text>
+  <text class="l" x="84" y="464">• two-phase commit across</text>
+  <text class="l" x="104" y="490">all replicas</text>
+  <text class="l" x="84" y="526">• chunk version checks</text>
+  <text class="l" x="84" y="562">• idempotency IDs dedupe</text>
+  <text class="l" x="104" y="588">client retries</text>
+  <text class="l" x="84" y="624">• no duplicate records</text>
+
+  <!-- Legend -->
+  <g>
+    <line class="ln" x1="64" y1="720" x2="124" y2="720" marker-end="url(#ak)"/><text class="l" x="138" y="726">metadata RPC</text>
+    <line class="blue" x1="64" y1="762" x2="124" y2="762" marker-end="url(#ab)"/><text class="l" x="138" y="768">data flow</text>
+    <line class="red" x1="64" y1="804" x2="124" y2="804" marker-end="url(#ar)"/><text class="l" x="138" y="810">append protocol</text>
+    <line class="dash" x1="64" y1="846" x2="124" y2="846" marker-end="url(#ag)"/><text class="l" x="138" y="852">control / heartbeat</text>
   </g>
 </svg>

@@ -1,26 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Abstract syntax tree for (let ([x 5]) (+ x 1))">
-  <rect width="320" height="200" fill="#fff"/>
-  <g fill="none" stroke="#555" stroke-width="2">
-    <line x1="160" y1="44" x2="54" y2="84"/>
-    <line x1="160" y1="44" x2="146" y2="84"/>
-    <line x1="160" y1="44" x2="246" y2="84"/>
-    <line x1="246" y1="116" x2="202" y2="148"/>
-    <line x1="246" y1="116" x2="282" y2="148"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="LLRacket compiler: source goes through the lexer, parser, semantic analysis and code generation to LLVM IR, which clang links with the runtime into an executable; panels show a recursive program, its tokens, its typed abstract syntax tree and the generated LLVM IR">
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #222; }
+    .t { font-size: 25px; font-weight: 700; }
+    .b { font-size: 21px; font-weight: 700; }
+    .s { font-size: 17px; fill: #555; }
+    .h { font-size: 20px; font-weight: 700; fill: #333; }
+    .ty { font-size: 15px; fill: #C41230; font-style: italic; }
+    .n { font-size: 18px; fill: #222; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 18px; fill: #2b2b2b; }
+    .ir { font-family: Menlo, Consolas, monospace; font-size: 16.5px; fill: #2b2b2b; }
+    .kw { fill: #2f6db5; }
+    .tok { font-family: Menlo, Consolas, monospace; font-size: 15px; fill: #333; }
+    .box { fill: #f8f9fb; stroke: #4a4a4a; stroke-width: 2.5; }
+    .key { fill: #fff7f8; stroke: #C41230; stroke-width: 3.5; }
+    .panel { fill: #fcfcfd; stroke: #9aa0a6; stroke-width: 2.2; stroke-dasharray: 11 8; }
+    .node { fill: #ffffff; stroke: #4a4a4a; stroke-width: 2; }
+    .chip { fill: #ffffff; stroke: #a0a5ad; stroke-width: 1.5; }
+    .edge { fill: none; stroke: #6b7280; stroke-width: 2; }
+    .ln { fill: none; stroke: #444; stroke-width: 2.6; }
+    .dash { fill: none; stroke: #9aa0a6; stroke-width: 2; stroke-dasharray: 7 6; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#444"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa0a6"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+
+  <!-- ================= Pipeline ================= -->
+  <g>
+    <rect class="box" x="42" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="124" y="82" text-anchor="middle">Source</text><text class="s" x="124" y="112" text-anchor="middle">.rkt program</text>
+    <rect class="box" x="235" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="317" y="82" text-anchor="middle">Lexer</text><text class="s" x="317" y="112" text-anchor="middle">tokens</text>
+    <rect class="box" x="428" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="510" y="82" text-anchor="middle">Parser</text><text class="s" x="510" y="112" text-anchor="middle">AST</text>
+    <rect class="key" x="621" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="703" y="82" text-anchor="middle">Sema</text><text class="s" x="703" y="112" text-anchor="middle">types · inference</text>
+    <rect class="box" x="814" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="896" y="82" text-anchor="middle">CodeGen</text><text class="s" x="896" y="112" text-anchor="middle">LLVM IRBuilder</text>
+    <rect class="box" x="1007" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="1089" y="82" text-anchor="middle">LLVM IR</text><text class="s" x="1089" y="112" text-anchor="middle">.ll module</text>
+    <rect class="box" x="1200" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="1282" y="82" text-anchor="middle">clang</text><text class="s" x="1282" y="112" text-anchor="middle">+ runtime.c (GC)</text>
+    <rect class="box" x="1393" y="40" width="165" height="100" rx="12"/>
+    <text class="b" x="1475" y="82" text-anchor="middle">Executable</text><text class="s" x="1475" y="112" text-anchor="middle">native binary</text>
   </g>
-  <g font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#222">
-    <rect x="124" y="12" width="72" height="32" rx="5" fill="#fff" stroke="#C41230" stroke-width="2.5"/>
-    <text x="160" y="33">Let</text>
-    <rect x="22" y="84" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="54" y="105">Var x</text>
-    <rect x="114" y="84" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="146" y="105">Int 5</text>
-    <rect x="210" y="84" width="72" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="246" y="105">Prim +</text>
-    <rect x="170" y="148" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="202" y="169">Var x</text>
-    <rect x="250" y="148" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="282" y="169">Int 1</text>
-    <text x="20" y="176" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="13" fill="#777">(let ([x 5])</text>
-    <text x="20" y="192" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="13" fill="#777">  (+ x 1))</text>
+  <g>
+    <line class="ln" x1="209" y1="90" x2="231" y2="90" marker-end="url(#ak)"/>
+    <line class="ln" x1="402" y1="90" x2="424" y2="90" marker-end="url(#ak)"/>
+    <line class="ln" x1="595" y1="90" x2="617" y2="90" marker-end="url(#ak)"/>
+    <line class="ln" x1="788" y1="90" x2="810" y2="90" marker-end="url(#ak)"/>
+    <line class="ln" x1="981" y1="90" x2="1003" y2="90" marker-end="url(#ak)"/>
+    <line class="ln" x1="1174" y1="90" x2="1196" y2="90" marker-end="url(#ak)"/>
+    <line class="ln" x1="1367" y1="90" x2="1389" y2="90" marker-end="url(#ak)"/>
   </g>
+  <!-- links from stages to the panels below -->
+  <line class="dash" x1="124" y1="142" x2="124" y2="196" marker-end="url(#ag)"/>
+  <line class="dash" x1="317" y1="142" x2="317" y2="196" marker-end="url(#ag)"/>
+  <polyline class="dash" points="510,142 510,168 760,168 760,196" marker-end="url(#ag)"/>
+  <polyline class="dash" points="703,142 703,168"/>
+  <polyline class="dash" points="896,142 896,168 1335,168 1335,196" marker-end="url(#ag)"/>
+  <polyline class="dash" points="1089,142 1089,168"/>
+
+  <!-- ================= Panel: source and tokens ================= -->
+  <rect class="panel" x="40" y="200" width="450" height="770" rx="16"/>
+  <text class="h" x="64" y="238">Source</text>
+  <text class="s" x="140" y="238">tests/fun/recursion_fac.rkt</text>
+  <text class="code" x="64" y="290"><tspan class="kw">(define</tspan> (fac [n : Integer]) : Integer</text>
+  <text class="code" x="64" y="320">&#160;&#160;<tspan class="kw">(if</tspan> (eq? n 1)</text>
+  <text class="code" x="64" y="350">&#160;&#160;&#160;&#160;&#160;&#160;1</text>
+  <text class="code" x="64" y="380">&#160;&#160;&#160;&#160;&#160;&#160;(+ n (fac (- n 1)))))</text>
+  <text class="code" x="64" y="410">(fac 5)</text>
+  <line x1="64" y1="450" x2="466" y2="450" stroke="#dcdfe4" stroke-width="2"/>
+  <text class="h" x="64" y="490">Tokens</text>
+  <g>
+    <rect class="chip" x="64" y="510" width="30" height="34" rx="5"/><text class="tok" x="79" y="532" text-anchor="middle">(</text>
+    <rect class="chip" x="100" y="510" width="76" height="34" rx="5"/><text class="tok" x="138" y="532" text-anchor="middle">define</text>
+    <rect class="chip" x="182" y="510" width="30" height="34" rx="5"/><text class="tok" x="197" y="532" text-anchor="middle">(</text>
+    <rect class="chip" x="218" y="510" width="50" height="34" rx="5"/><text class="tok" x="243" y="532" text-anchor="middle">fac</text>
+    <rect class="chip" x="274" y="510" width="30" height="34" rx="5"/><text class="tok" x="289" y="532" text-anchor="middle">[</text>
+    <rect class="chip" x="310" y="510" width="30" height="34" rx="5"/><text class="tok" x="325" y="532" text-anchor="middle">n</text>
+    <rect class="chip" x="346" y="510" width="30" height="34" rx="5"/><text class="tok" x="361" y="532" text-anchor="middle">:</text>
+    <rect class="chip" x="382" y="510" width="84" height="34" rx="5"/><text class="tok" x="424" y="532" text-anchor="middle">Integer</text>
+    <rect class="chip" x="64" y="554" width="30" height="34" rx="5"/><text class="tok" x="79" y="576" text-anchor="middle">]</text>
+    <rect class="chip" x="100" y="554" width="30" height="34" rx="5"/><text class="tok" x="115" y="576" text-anchor="middle">)</text>
+    <rect class="chip" x="136" y="554" width="30" height="34" rx="5"/><text class="tok" x="151" y="576" text-anchor="middle">:</text>
+    <rect class="chip" x="172" y="554" width="84" height="34" rx="5"/><text class="tok" x="214" y="576" text-anchor="middle">Integer</text>
+    <rect class="chip" x="262" y="554" width="30" height="34" rx="5"/><text class="tok" x="277" y="576" text-anchor="middle">(</text>
+    <rect class="chip" x="298" y="554" width="40" height="34" rx="5"/><text class="tok" x="318" y="576" text-anchor="middle">if</text>
+    <rect class="chip" x="344" y="554" width="30" height="34" rx="5"/><text class="tok" x="359" y="576" text-anchor="middle">(</text>
+    <rect class="chip" x="380" y="554" width="50" height="34" rx="5"/><text class="tok" x="405" y="576" text-anchor="middle">eq?</text>
+    <rect class="chip" x="436" y="554" width="30" height="34" rx="5"/><text class="tok" x="451" y="576" text-anchor="middle">n</text>
+    <text class="s" x="64" y="622">… 38 tokens in total</text>
+  </g>
+  <line x1="64" y1="656" x2="466" y2="656" stroke="#dcdfe4" stroke-width="2"/>
+  <text class="h" x="64" y="696">Language</text>
+  <text class="n" x="64" y="734">• Integer, Boolean, Void, vectors</text>
+  <text class="n" x="64" y="766">• let, set!, begin, if, while</text>
+  <text class="n" x="64" y="798">• first-class, mutually</text>
+  <text class="n" x="84" y="824">recursive functions</text>
+  <text class="n" x="64" y="856">• static types with inference</text>
+  <text class="n" x="64" y="888">• 180+ test programs,</text>
+  <text class="n" x="84" y="914">incl. type-error cases</text>
+
+  <!-- ================= Panel: typed AST ================= -->
+  <rect class="panel" x="520" y="200" width="560" height="770" rx="16"/>
+  <text class="h" x="544" y="238">Abstract syntax tree</text>
+  <text class="s" x="742" y="238">annotated by Sema</text>
+  <g>
+    <!-- edges -->
+    <line class="edge" x1="800" y1="300" x2="680" y2="352"/>
+    <line class="edge" x1="800" y1="300" x2="980" y2="352"/>
+    <line class="edge" x1="680" y1="392" x2="680" y2="444"/>
+    <line class="edge" x1="980" y1="392" x2="980" y2="444"/>
+    <line class="edge" x1="680" y1="484" x2="590" y2="536"/>
+    <line class="edge" x1="680" y1="484" x2="700" y2="536"/>
+    <line class="edge" x1="680" y1="484" x2="840" y2="536"/>
+    <line class="edge" x1="590" y1="576" x2="568" y2="628"/>
+    <line class="edge" x1="590" y1="576" x2="640" y2="628"/>
+    <line class="edge" x1="840" y1="576" x2="790" y2="628"/>
+    <line class="edge" x1="840" y1="576" x2="920" y2="628"/>
+    <line class="edge" x1="920" y1="668" x2="920" y2="720"/>
+    <line class="edge" x1="920" y1="760" x2="880" y2="812"/>
+    <line class="edge" x1="920" y1="760" x2="960" y2="812"/>
+    <!-- nodes -->
+    <rect class="node" x="742" y="260" width="116" height="40" rx="8"/><text class="n" x="800" y="286" text-anchor="middle">Program</text>
+    <rect class="node" x="626" y="352" width="108" height="40" rx="8"/><text class="n" x="680" y="378" text-anchor="middle">Def fac</text>
+    <text class="ty" x="740" y="378">Integer → Integer</text>
+    <rect class="node" x="920" y="352" width="120" height="40" rx="8"/><text class="n" x="980" y="378" text-anchor="middle">Apply fac</text>
+    <rect class="node" x="645" y="444" width="70" height="40" rx="8"/><text class="n" x="680" y="470" text-anchor="middle">If</text>
+    <text class="ty" x="722" y="470">: Integer</text>
+    <rect class="node" x="942" y="444" width="76" height="40" rx="8"/><text class="n" x="980" y="470" text-anchor="middle">Int 5</text>
+    <rect class="node" x="538" y="536" width="104" height="40" rx="8"/><text class="n" x="590" y="562" text-anchor="middle">Prim eq?</text>
+    <rect class="node" x="664" y="536" width="72" height="40" rx="8"/><text class="n" x="700" y="562" text-anchor="middle">Int 1</text>
+    <rect class="node" x="790" y="536" width="100" height="40" rx="8"/><text class="n" x="840" y="562" text-anchor="middle">Prim +</text>
+    <text class="ty" x="524" y="528">: Boolean</text>
+    <rect class="node" x="530" y="628" width="76" height="40" rx="8"/><text class="n" x="568" y="654" text-anchor="middle">Var n</text>
+    <rect class="node" x="610" y="628" width="64" height="40" rx="8"/><text class="n" x="642" y="654" text-anchor="middle">Int 1</text>
+    <rect class="node" x="752" y="628" width="76" height="40" rx="8"/><text class="n" x="790" y="654" text-anchor="middle">Var n</text>
+    <rect class="node" x="860" y="628" width="120" height="40" rx="8"/><text class="n" x="920" y="654" text-anchor="middle">Apply fac</text>
+    <rect class="node" x="872" y="720" width="96" height="40" rx="8"/><text class="n" x="920" y="746" text-anchor="middle">Prim -</text>
+    <rect class="node" x="842" y="812" width="76" height="40" rx="8"/><text class="n" x="880" y="838" text-anchor="middle">Var n</text>
+    <rect class="node" x="926" y="812" width="70" height="40" rx="8"/><text class="n" x="961" y="838" text-anchor="middle">Int 1</text>
+  </g>
+  <text class="s" x="544" y="922">Sema checks every node's type, infers (read),</text>
+  <text class="s" x="544" y="946">and reports type errors before CodeGen.</text>
+
+  <!-- ================= Panel: LLVM IR ================= -->
+  <rect class="panel" x="1110" y="200" width="450" height="770" rx="16"/>
+  <text class="h" x="1134" y="238">LLVM IR</text>
+  <text class="s" x="1222" y="238">illustrative</text>
+  <g>
+    <text class="ir" x="1134" y="286"><tspan class="kw">define</tspan> i32 @fac(i32 %n) {</text>
+    <text class="ir" x="1134" y="313">entry:</text>
+    <text class="ir" x="1134" y="340">&#160;&#160;%c = icmp eq i32 %n, 1</text>
+    <text class="ir" x="1134" y="367">&#160;&#160;br i1 %c, label %then,</text>
+    <text class="ir" x="1134" y="394">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label %else</text>
+    <text class="ir" x="1134" y="421">then:</text>
+    <text class="ir" x="1134" y="448">&#160;&#160;br label %merge</text>
+    <text class="ir" x="1134" y="475">else:</text>
+    <text class="ir" x="1134" y="502">&#160;&#160;%m = sub i32 %n, 1</text>
+    <text class="ir" x="1134" y="529">&#160;&#160;%r = call i32 @fac(i32 %m)</text>
+    <text class="ir" x="1134" y="556">&#160;&#160;%s = add i32 %n, %r</text>
+    <text class="ir" x="1134" y="583">&#160;&#160;br label %merge</text>
+    <text class="ir" x="1134" y="610">merge:</text>
+    <text class="ir" x="1134" y="637">&#160;&#160;%v = phi i32 [1, %then],</text>
+    <text class="ir" x="1134" y="664">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[%s, %else]</text>
+    <text class="ir" x="1134" y="691">&#160;&#160;ret i32 %v</text>
+    <text class="ir" x="1134" y="718">}</text>
+    <text class="ir" x="1134" y="764"><tspan class="kw">define</tspan> i32 @main() {</text>
+    <text class="ir" x="1134" y="791">&#160;&#160;%x = call i32 @fac(i32 5)</text>
+    <text class="ir" x="1134" y="818">&#160;&#160;call void @write_int(i32 %x)</text>
+    <text class="ir" x="1134" y="845">&#160;&#160;ret i32 0</text>
+    <text class="ir" x="1134" y="872">}</text>
+  </g>
+  <text class="s" x="1134" y="932">Linked with the runtime (I/O, GC).</text>
 </svg>

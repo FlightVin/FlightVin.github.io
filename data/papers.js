@@ -15,7 +15,7 @@ const papersData = [
       { "label": "twitter", "url": "https://x.com/sourav_garg_/status/1966369557859467487" }
     ],
     "description": "An object-relative control framework for visual navigation using a relative 3D scene graph, enabling more <i>flexible, embodiment-invariant path planning and control</i> that generalizes better across tasks and real-world environments than traditional image-relative methods.",
-    "imageSrc": "images/objectreact/image.png",
+    "imageSrc": "images/objectreact/image.jpg",
     "videoSrc": "images/objectreact/video.mp4"
   },
   {
@@ -34,7 +34,7 @@ const papersData = [
       { "label": "arXiv", "url": "https://arxiv.org/abs/2503.23465" }
     ],
     "description": "A global localization system that uses VLMs to build sparse, semantic maps. It achieves localization accuracy comparable to dense LiDAR methods <i>while using 500x fewer points</i>. Deployed in production by <a href=\"https://atimotors.com/\">Ati Motors</a>.",
-    "imageSrc": "images/sparseloc/image.png",
+    "imageSrc": "images/sparseloc/image.jpg",
     "videoSrc": "images/sparseloc/video.mp4"
   },
   {

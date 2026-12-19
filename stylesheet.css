@@ -105,10 +105,19 @@ h2 {
 }
 
 /* Thumbnails: one fixed 16:10 frame for every paper and project */
+.thumb-link {
+  display: block;
+  text-decoration: none;
+}
+
+.thumb-link:hover .thumb-frame {
+  border-color: #b9bec6;
+}
+
 .thumb-frame {
   position: relative;
-  width: 160px;
-  height: 100px;
+  width: 200px;
+  height: 125px;
   overflow: hidden;
   border: 1px solid var(--border-color);
   border-radius: 3px;
@@ -392,6 +401,16 @@ span.highlight {
     flex-direction: column;
     gap: 10px;
   }
+  .project-media {
+    flex: none;
+    width: 100%;
+  }
+  /* On phones the images span the column, so the full figures are legible */
+  .thumb-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
 
   .social-links-bar {
     justify-content: center;
@@ -461,12 +480,12 @@ span.highlight {
 
 .project-card {
   display: flex;
-  gap: 38px;
+  gap: 36px;
   align-items: flex-start;
 }
 
 .project-media {
-  flex: 0 0 160px;
+  flex: 0 0 200px;
 }
 
 .project-body {
