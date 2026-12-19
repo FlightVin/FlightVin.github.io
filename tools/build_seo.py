@@ -216,7 +216,7 @@ def build_sitemap(posts):
     entries = [(f'{SITE}/', lastmod('index.html', 'data/papers.js', 'data/projects.js')),
                (f'{SITE}/blogs/', lastmod('blogs/index.html'))]
     entries += [(post['url'], lastmod(post['path'])) for post in posts]
-    entries.append((f'{SITE}/data/resume.pdf', lastmod('data/resume.pdf')))
+    entries.append((f'{SITE}/data/Vineeth_Bhat_Resume.pdf', lastmod('data/Vineeth_Bhat_Resume.pdf')))
     urls = '\n'.join(f'  <url>\n    <loc>{html.escape(loc)}</loc>\n    <lastmod>{date}</lastmod>\n  </url>'
                      for loc, date in entries)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -2,11 +2,11 @@
 
 > MS in Machine Learning student at Carnegie Mellon University, advised by Max Simchowitz. Studying the pre- and post-training dynamics of foundation models.
 
-First-year [MSML (thesis)](https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters) at [CMU MLD](https://www.ml.cmu.edu/) (Fall 2026) advised by Prof. [Max Simchowitz](https://msimchowitz.github.io/). I love getting email and am echoing a standing invitation to get in touch if you, too, treat *deep learning* and *reinforcement learning* in foundation models as a soft science: deeply understanding pre- and post-training dynamics.
+First-year [MSML (thesis)](https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters) at [CMU MLD](https://www.ml.cmu.edu/) (Fall 2026) advised by Prof. [Max Simchowitz](https://msimchowitz.github.io/), and a [K.C. Mahindra](https://www.kcmet.org/) and [J.N. Tata](https://jntataendowment.org/) Scholar. I love getting email and am echoing a standing invitation to get in touch if you, too, treat *deep learning* and *reinforcement learning* in foundation models as a soft science: deeply understanding pre- and post-training dynamics.
 
 Completed my undergrad in CS at [IIIT Hyderabad](https://www.iiit.ac.in/), graduating as the institute gold medalist. Whilst there, I was fortunate to conduct research under [Prof. K. Madhava Krishna](https://scholar.google.com/citations?user=QDuPGHwAAAAJ&hl=en) and [Dr. Sourav Garg](https://oravus.github.io/), and as a [SPAR mentee](https://sparai.org/). I also worked as an SWE at [Stripe](https://stripe.com/) and interned at [D.E. Shaw](https://www.deshaw.com/).
 
-Links: [Email](mailto:vineethb@cs.cmu.edu) | [Scholar](https://scholar.google.com/citations?user=vsqwwPYAAAAJ&hl=en) | [Twitter](https://x.com/vin_bhat) | [Blogs](https://flightvin.github.io/blogs/) | [Resume](https://flightvin.github.io/data/resume.pdf)
+Links: [Email](mailto:vineethb@cs.cmu.edu) | [Scholar](https://scholar.google.com/citations?user=vsqwwPYAAAAJ&hl=en) | [Twitter](https://x.com/vin_bhat) | [LinkedIn](https://www.linkedin.com/in/vineethbhat) | [Blogs](https://flightvin.github.io/blogs/) | [Resume](https://flightvin.github.io/data/Vineeth_Bhat_Resume.pdf)
 
 ## News
 
