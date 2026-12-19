@@ -5,20 +5,13 @@
     <title>Trying to Teach Freshmen Robotics 1 | Vineeth Bhat</title>
     <meta name="author" content="Vineeth Bhat">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="only light">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNFTP289PZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-FNFTP289PZ');
-    </script>
-    <script>
-      (function () {
-        var t = null;
-        try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (!t) t = 'light';
-        document.documentElement.setAttribute('data-theme', t);
-      })();
     </script>
     <link rel="shortcut icon" href="../../images/favicon/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
@@ -36,7 +29,6 @@
   <body>
     <div class="blog-topbar">
       <a href="../">&larr; All blogs</a>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
     <main class="blog-container">
       <h1 class="blog-title">Trying to Teach Freshmen Robotics&nbsp;1</h1>
@@ -296,15 +288,5 @@
       </article>
       <p class="blog-footer"><a href="../">&larr; All blogs</a></p>
     </main>
-    <script>
-      (function () {
-        var btn = document.getElementById('theme-toggle');
-        btn.addEventListener('click', function () {
-          var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', t);
-          try { localStorage.setItem('theme', t); } catch (e) {}
-        });
-      })();
-    </script>
   </body>
 </html>
