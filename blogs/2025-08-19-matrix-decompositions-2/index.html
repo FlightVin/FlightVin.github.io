@@ -36,7 +36,7 @@
   <body>
     <div class="blog-topbar">
       <a href="../">&larr; All blogs</a>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">🌙</button>
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
     <main class="blog-container">
       <h1 class="blog-title">Matrix Decompositions 2</h1>
@@ -539,13 +539,10 @@
     <script>
       (function () {
         var btn = document.getElementById('theme-toggle');
-        function icon(t) { btn.innerHTML = t === 'dark' ? '☀️' : '🌙'; }
-        icon(document.documentElement.getAttribute('data-theme'));
         btn.addEventListener('click', function () {
           var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', t);
           try { localStorage.setItem('theme', t); } catch (e) {}
-          icon(t);
         });
       })();
     </script>

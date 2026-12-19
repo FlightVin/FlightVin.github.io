@@ -129,14 +129,33 @@ span.highlight {
 .theme-toggle-btn {
   background: none;
   border: none;
-  font-size: 20px;
   cursor: pointer;
-  padding: 5px;
+  padding: 6px;
+  line-height: 0;
   color: var(--text-color);
-  transition: transform 0.2s ease;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
 }
-.theme-toggle-btn:hover {
-  transform: scale(1.15);
+.theme-toggle-btn:hover,
+.theme-toggle-btn:focus-visible {
+  opacity: 1;
+}
+.theme-toggle-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Show the moon in light mode (click for dark) and the sun in dark mode */
+.theme-toggle-btn .icon-sun,
+[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  display: inline;
 }
 
 /* Social & Contact Bar */
