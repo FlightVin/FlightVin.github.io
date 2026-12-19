@@ -59,7 +59,7 @@ const papersData = [
     "title": "Towards Global Localization Using Multi-Modal Object-Instance Re-Identification",
     "titleUrl": "https://instance-based-loc-machine.github.io/",
     "authors": "Aneesh Chavan, Vaibhav Agrawal*, <strong>Vineeth Bhat*</strong>, Sarthak Chittawar*, Siddharth Srivastava, Chetan Arora, K Madhava Krishna",
-    "venue": "Advanced in Robotics",
+    "venue": "Advances in Robotics",
     "year": "2025",
     "paperType": "Oral",
     "highlight": false,

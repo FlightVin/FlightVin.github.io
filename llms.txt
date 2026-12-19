@@ -1,0 +1,66 @@
+# Vineeth Bhat
+
+> MS in Machine Learning student at Carnegie Mellon University, advised by Max Simchowitz. Studying the pre- and post-training dynamics of foundation models.
+
+First-year [MSML (thesis)](https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters) at [CMU MLD](https://www.ml.cmu.edu/) (Fall 2026) advised by Prof. [Max Simchowitz](https://msimchowitz.github.io/). I love getting email and am echoing a standing invitation to get in touch if you, too, treat *deep learning* and *reinforcement learning* in foundation models as a soft science: deeply understanding pre- and post-training dynamics.
+
+Completed my undergrad in CS at [IIIT Hyderabad](https://www.iiit.ac.in/), graduating as the institute gold medalist. Whilst there, I was fortunate to conduct research under [Prof. K. Madhava Krishna](https://scholar.google.com/citations?user=QDuPGHwAAAAJ&hl=en) and [Dr. Sourav Garg](https://oravus.github.io/), and as a [SPAR mentee](https://sparai.org/). I also worked as an SWE at [Stripe](https://stripe.com/) and interned at [D.E. Shaw](https://www.deshaw.com/).
+
+Links: [Email](mailto:vineethb@cs.cmu.edu) | [Scholar](https://scholar.google.com/citations?user=vsqwwPYAAAAJ&hl=en) | [Twitter](https://x.com/vin_bhat) | [Blogs](https://flightvin.github.io/blogs/) | [Resume](https://flightvin.github.io/data/resume.pdf)
+
+## News
+
+- **[Aug 2026]** Starting my [MS in ML (advanced study)](https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters) at the [CMU Machine Learning Department](https://www.ml.cmu.edu/).
+- **[Aug 2025]** Our paper [ObjectReact](https://object-react.github.io/) is accepted to [CoRL 2025](https://2025.corl.org/) in Seoul, Korea.
+- **[Jul 2025]** Graduated from [IIIT Hyderabad](https://www.iiit.ac.in/) with an undergrad in CS and as the [Institute Gold Medalist](https://www.thehindu.com/education/colleges/iiit-hyderabad-24th-convocation-2025-529-graduates-gold-medal-awards-and-new-director-announced/article69810924.ece).
+- **[Jun 2025]** Starting out as a software engineer at [Stripe](https://stripe.com/).
+- **[Jun 2025]** Our paper [SparseLoc](https://reachpranjal.github.io/sparseloc/) is accepted as an oral presentation to [IROS 2025](http://iros25.org/) in Hangzhou, China.
+- **[Jan 2025]** Research I contributed to as a [SPAR mentee](https://sparai.org/) is accepted as an oral to [ICLR 2025](https://iclr.cc/Conferences/2025), in Singapore!
+
+## Research
+
+Papers marked "salient" are the most representative.
+
+- [ObjectReact: Learning Object-Relative Control for Visual Navigation](https://object-react.github.io/): Sourav Garg\*, Dustin Craggs\*, **Vineeth Bhat**, Lachlan Mares, Stefan Podgorski, Madhava Krishna, Feras Dayoub, Ian Reid. *CoRL*, 2025. Salient. An object-relative control framework for visual navigation using a relative 3D scene graph, enabling more *flexible, embodiment-invariant path planning and control* that generalizes better across tasks and real-world environments than traditional image-relative methods. Links: [project page](https://object-react.github.io/), [arXiv](https://arxiv.org/abs/2509.09594), [twitter](https://x.com/sourav_garg_/status/1966369557859467487).
+- [SparseLoc: Sparse Open-Set Landmark-based Global Localization for Autonomous Navigation](https://reachpranjal.github.io/sparseloc/): Pranjal Paul\*, **Vineeth Bhat\***, Tejas Salian, Mohammad Omama, Krishna Murthy Jatavallabhula, Naveen Arulselvan, K. Madhava Krishna. *IROS*, 2025 (Oral). A global localization system that uses VLMs to build sparse, semantic maps. It achieves localization accuracy comparable to dense LiDAR methods *while using 500x fewer points*. Deployed in production by [Ati Motors](https://atimotors.com/). Links: [project page](https://reachpranjal.github.io/sparseloc/), [arXiv](https://arxiv.org/abs/2503.23465).
+- [Consistency Checks for Language Model Forecasters](https://arxiv.org/abs/2412.18544): Daniel Paleka\*, Abhimanyu Pallavi Sudhir\*, Alejandro Alvarez, **Vineeth Bhat**, Adam Shen, Evan Wang, Florian Tramèr. *ICLR*, 2025 (Oral). Salient. Proposes a new framework for evaluating LLM-based forecasters by measuring their logical consistency, introducing an "arbitrage metric" that correlates strongly with future forecasting accuracy, even when the ground truth is unknown. Links: [arXiv](https://arxiv.org/abs/2412.18544), [project code](https://github.com/dpaleka/consistency-forecasting), [twitter](https://x.com/dpaleka/status/1877717539763237346).
+- [Towards Global Localization Using Multi-Modal Object-Instance Re-Identification](https://instance-based-loc-machine.github.io/): Aneesh Chavan, Vaibhav Agrawal\*, **Vineeth Bhat\***, Sarthak Chittawar\*, Siddharth Srivastava, Chetan Arora, K Madhava Krishna. *Advances in Robotics*, 2025 (Oral). A framework to build an object-based global map, and enables localization over it through a novel dual path transformer architecture that performs multi-modal instance re-identification. Links: [project page](https://instance-based-loc-machine.github.io/), [arXiv](https://arxiv.org/abs/2409.12002).
+
+## Projects
+
+- [Re-imagining the Google File System (GFS)](https://github.com/reimagining-gfs/main-repo): Designed and implemented a fault-tolerant, high-throughput replica of the Google File System (GFS) from scratch, building a master–chunkserver architecture supporting concurrent reads, writes, and atomic mutations. Engineered exactly-once record-append semantics via a custom 2PC protocol integrated with chunk versioning and idempotency IDs, ensuring strictly ordered, duplicate-free appends under retries and partial failures.
+- [ModelHub: ML training and deployment platform](https://github.com/FlightVin/few-software-engineering-projects): Architected an application for model training, experiment tracking, and logging, implementing chunked file transfer protocols for large dataset handling and conducting comparative analysis of monolithic vs. microservices architectures. Developed an automated pipeline leveraging LLMs for design smell detection and refactoring, integrating continuous analyses that generate pull requests with metrics-driven code improvements and architectural recommendations.
+- [LLRacket: Racket-like language compiler targeting LLVM](https://github.com/FlightVin/racket-compiler): Built a compiler in C++ for a statically typed, Racket-like language that lowers to LLVM IR, with hand-written lexing, parsing, semantic analysis, and code generation stages. Implemented static type checking with context-driven type inference, lexically scoped mutable variables, while loops, fixed-size vectors, and first-class functions with mutual recursion, validated against a suite of 180+ test programs including expected type-error cases.
+
+## Service and teaching
+
+- Academic service: Reviewer, [2026 IEEE RSJ International Conference on Intelligent Robots and Systems (IROS)](https://2026.ieee-iros.org/)
+- Teaching assistantship: Teaching Assistant, [Software Engineering, Spring 2025](https://karthikv1392.github.io/cs6401_se/); Teaching Assistant, [OS & Networks, Fall 2023](https://karthikv1392.github.io/cs3301_osn/home/)
+
+## Blog
+
+All posts: https://flightvin.github.io/blogs/
+
+- [Information Theory](https://flightvin.github.io/blogs/2025-10-05-information-theory/) (2025-10-05): Basic principles of information theory – entropy, KL divergence.
+- [Confidence and Errors (Framework of Frequentist Hypothesis Testing)](https://flightvin.github.io/blogs/2025-10-05-confidence-and-errors-framework-of-frequentist-hypothesis-testing/) (2025-10-05): I wanted to note down Type I and II errors, p-values and confidence intervals.
+- [Gamma Family of Distributions](https://flightvin.github.io/blogs/2025-09-14-gamma-family-of-distributions/) (2025-09-14): This one explores some more distributions – Gamma, Chi-Squared, and Student’s t-distributions. Why?
+- [Estimation Theory (The Principles of Statistical Parameter Estimation)](https://flightvin.github.io/blogs/2025-09-14-estimation-theory-the-principles-of-statistical-parameter-estimation/) (2025-09-14): As an introduction to ML, I need to understand estimation theory – MLE, MAP and Bayesian Estimation.
+- [Uniform, Exponential, Beta & Dirichlet](https://flightvin.github.io/blogs/2025-09-13-uniform-exponential-beta-dirichlet/) (2025-09-13): This should conclude stuff from continuous distributions that I wanted to talk about.
+- [Generating and Combining RVs](https://flightvin.github.io/blogs/2025-09-13-generating-and-combining-rvs/) (2025-09-13): An exposition (I love this word sm) into techniques of Inverse Transform Sampling and the algebra of random variables.
+- [Advanced Methods for generating RVs](https://flightvin.github.io/blogs/2025-09-13-advanced-methods-for-generating-rvs/) (2025-09-13): While the Inverse Transform Sampling method provides a theoretical foundation for random sampling, its practical applicability is limited to distributions…
+- [Gaussians 1](https://flightvin.github.io/blogs/2025-09-09-gaussians-1/) (2025-09-09): Started with some Probability and Statistics; doing Gaussians now. This is an info dump.
+- [A small introduction to Gaussian Processes](https://flightvin.github.io/blogs/2025-09-09-gaussian-processes/) (2025-09-09): Started with some Probability and Statistics; doing Gaussians now. This post is to go deep into Gaussian Processes.
+- [Fundamental Discrete Probability Distributions](https://flightvin.github.io/blogs/2025-09-07-fundamental-discrete-probability-distributions/) (2025-09-07): Like Foundations of Probability, I wanted to cover some more basics before Gaussians really quickly.
+- [Foundations of Probability](https://flightvin.github.io/blogs/2025-09-07-foundations-of-probability/) (2025-09-07): I want to cover like some basics of probability before I get into Gaussians. Saliently, this covers LLN and CLT.
+- [Other important matrix bits](https://flightvin.github.io/blogs/2025-08-24-other-important-matrix-bits/) (2025-08-24): I want to try and cover every other kinda trivial / small things related to matrices / LinAlg in this.
+- [Ch1: Reliable, Scalable and Maintainable Apps](https://flightvin.github.io/blogs/2025-08-24-ch1-reliable-scalable-and-maintainable-apps/) (2025-08-24): I’ve started reading DDIA! These are some short notes from Chapter 1.
+- [An Exposition on Rotations and Quaternions](https://flightvin.github.io/blogs/2025-08-24-an-exposition-on-rotations-and-quaternions/) (2025-08-24): I want to try and cover every other kinda trivial / small things related to matrices / LinAlg in this.
+- [Matrix Decompositions 3](https://flightvin.github.io/blogs/2025-08-23-matrix-decompositions-3/) (2025-08-23): There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.
+- [Matrix Decompositions 2](https://flightvin.github.io/blogs/2025-08-19-matrix-decompositions-2/) (2025-08-19): There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.
+- [PCA, Spectral Clustering and t-SNE](https://flightvin.github.io/blogs/2025-07-21-pca-spectral-clustering-and-t-sne/) (2025-07-21): It’s a document on PCA, Spectral Clustering and t-SNE, duh? All of these are used to make sense of the structure of data. More importantly, all of these are…
+- [Matrix Decompositions 1](https://flightvin.github.io/blogs/2025-07-17-matrix-decompositions-1/) (2025-07-17): There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.
+- [Trying to Teach Freshmen Robotics 2](https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-2/) (2025-07-15): Find week 1 at Trying to Teach Freshmen Robotics 1.
+- [I went viral on Twitter](https://flightvin.github.io/blogs/2025-07-15-i-went-viral-on-twitter/) (2025-07-15): I also want to flex here, so – I got the gold medal for the highest GPA at IIIT. Here’s a very nice picture from the event.
+- [I earn now, woohoo!](https://flightvin.github.io/blogs/2025-07-15-i-earn-now-woohoo/) (2025-07-15): And, I’ve decided to buy this domain. Gonna port stuff over from my GitHub page.
+- [Enhancing the GFS](https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/) (2024-12-29): With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.
+- [Trying to Teach Freshmen Robotics 1](https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-1/) (2024-12-25): I recently undertook the task of introducing a bunch of freshmen to robotics. I’ll keep updating this as they progress.
