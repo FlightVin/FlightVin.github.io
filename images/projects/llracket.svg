@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Abstract syntax tree for (let ([x 5]) (+ x 1))">
+  <rect width="320" height="200" fill="#fff"/>
+  <g fill="none" stroke="#555" stroke-width="2">
+    <line x1="160" y1="44" x2="54" y2="84"/>
+    <line x1="160" y1="44" x2="146" y2="84"/>
+    <line x1="160" y1="44" x2="246" y2="84"/>
+    <line x1="246" y1="116" x2="202" y2="148"/>
+    <line x1="246" y1="116" x2="282" y2="148"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#222">
+    <rect x="124" y="12" width="72" height="32" rx="5" fill="#fff" stroke="#C41230" stroke-width="2.5"/>
+    <text x="160" y="33">Let</text>
+    <rect x="22" y="84" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="54" y="105">Var x</text>
+    <rect x="114" y="84" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="146" y="105">Int 5</text>
+    <rect x="210" y="84" width="72" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="246" y="105">Prim +</text>
+    <rect x="170" y="148" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="202" y="169">Var x</text>
+    <rect x="250" y="148" width="64" height="32" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="282" y="169">Int 1</text>
+    <text x="20" y="176" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="13" fill="#777">(let ([x 5])</text>
+    <text x="20" y="192" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="13" fill="#777">  (+ x 1))</text>
+  </g>
+</svg>

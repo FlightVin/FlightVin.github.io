@@ -104,25 +104,37 @@ h2 {
   font-weight: 700;
 }
 
-.one {
-  width: 160px;
-  height: 160px;
+/* Thumbnails: one fixed 16:10 frame for every paper and project */
+.thumb-frame {
   position: relative;
-}
-
-.two {
   width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+  height: 100px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background-color: #ffffff;
 }
 
-.fade {
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+.thumb-frame img,
+.thumb-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The hover video covers the image exactly and is revealed only once it is playing */
+.thumb-frame video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.thumb-frame.is-playing video {
+  opacity: 1;
 }
 
 span.highlight {
@@ -252,18 +264,17 @@ span.highlight {
   background-color: rgba(46, 125, 50, 0.06) !important;
 }
 
-/* Collapsible Abstract/Description */
-.abstract-container {
-  margin-top: 8px;
-  line-height: 1.5;
-  transition: padding 0.2s ease;
+/* Clamped summaries (papers and projects): four lines, a soft fade on the last one, and a
+   "Show more" control on its own line underneath, shown only when the text is actually cut off */
+.clamp {
+  margin-top: 10px;
 }
 
-.abstract-container.collapsed {
-  position: relative;
+.clamp-text {
+  line-height: 1.6;
 }
 
-.abstract-container.collapsed .abstract-text {
+.clamp.is-collapsed .clamp-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -271,50 +282,19 @@ span.highlight {
   overflow: hidden;
 }
 
-.abstract-toggle-more {
+.clamp.is-collapsed.is-truncated .clamp-text {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6em), transparent);
+}
+
+.clamp-toggle {
   display: inline-block;
+  margin-top: 4px;
   font-size: 13px;
-  cursor: pointer;
-  font-family: var(--font-family);
-  color: var(--link-color);
-  transition: color 0.2s ease;
-  text-decoration: none;
-  line-height: 1.5;
 }
 
-.abstract-container.collapsed .abstract-toggle-more {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background: linear-gradient(to right, transparent, var(--bg-color) 25%, var(--bg-color));
-  padding-left: 18px;
-}
-
-.highlighted-paper .abstract-container.collapsed .abstract-toggle-more {
-  background: linear-gradient(to right, transparent, var(--highlight-bg) 25%, var(--highlight-bg));
-}
-
-.highlighted-only .highlighted-paper .abstract-container.collapsed .abstract-toggle-more {
-  background: linear-gradient(to right, transparent, var(--bg-color) 25%, var(--bg-color));
-}
-
-.abstract-toggle-more:hover {
-  color: var(--link-hover);
-}
-
-.abstract-toggle-less {
-  display: inline-block;
-  font-size: 12px;
-  color: var(--link-color);
-  cursor: pointer;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  margin-left: 6px;
-}
-
-.abstract-toggle-less:hover {
-  color: var(--link-hover);
-  text-decoration: underline;
+.clamp-toggle[hidden] {
+  display: none;
 }
 
 /* Paper Badges */
@@ -408,8 +388,9 @@ span.highlight {
   .papers-table td.paper-media {
     padding-bottom: 0 !important;
   }
-  .papers-table .paper-preview.one {
-    height: auto;
+  .project-card {
+    flex-direction: column;
+    gap: 10px;
   }
 
   .social-links-bar {
@@ -478,6 +459,21 @@ span.highlight {
   gap: 20px;
 }
 
+.project-card {
+  display: flex;
+  gap: 38px;
+  align-items: flex-start;
+}
+
+.project-media {
+  flex: 0 0 160px;
+}
+
+.project-body {
+  flex: 1;
+  min-width: 0;
+}
+
 .project-title-container {
   display: flex;
   justify-content: space-between;
@@ -499,7 +495,6 @@ span.highlight {
 }
 
 .project-description {
-  margin: 0;
   line-height: 1.6;
   font-size: 14px;
   color: var(--text-color);

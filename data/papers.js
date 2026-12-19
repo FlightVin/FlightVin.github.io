@@ -34,7 +34,7 @@ const papersData = [
       { "label": "arXiv", "url": "https://arxiv.org/abs/2503.23465" }
     ],
     "description": "A global localization system that uses VLMs to build sparse, semantic maps. It achieves localization accuracy comparable to dense LiDAR methods <i>while using 500x fewer points</i>. Deployed in production by <a href=\"https://atimotors.com/\">Ati Motors</a>.",
-    "imageSrc": "images/sparseloc/image.jpg",
+    "imageSrc": "images/sparseloc/image.png",
     "videoSrc": "images/sparseloc/video.mp4"
   },
   {
@@ -71,6 +71,6 @@ const papersData = [
       { "label": "arXiv", "url": "https://arxiv.org/abs/2409.12002" }
     ],
     "description": "A framework to build an object-based global map, and enables localization over it through a novel dual path transformer architecture that performs multi-modal instance re-identification.",
-    "imageSrc": "images/dator/image.png"
+    "imageSrc": "images/dator/image.jpg"
   }
 ];

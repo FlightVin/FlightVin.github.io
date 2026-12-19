@@ -85,25 +85,6 @@
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
     
     <style>
-      /* Hover zooms and transitions for paper visual previews */
-      .paper-preview {
-        position: relative;
-        width: 160px;
-      }
-      .paper-preview .two {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        transition: opacity 0.2s ease-in-out;
-        pointer-events: none;
-      }
-      .paper-preview:hover .two {
-        opacity: 1;
-      }
-
       /* Hover styling for the collapsible headers */
       summary {
         transition: opacity 0.2s;
@@ -322,17 +303,15 @@
           let videoHtml = '';
           if (paper.videoSrc) {
             videoHtml = `
-              <video width="100%" height="100%" muted loop playsinline preload="none" data-src="${paper.videoSrc}"></video>
+              <video muted loop playsinline preload="none" aria-hidden="true" data-src="${paper.videoSrc}"></video>
             `;
           }
 
           const mediaCol = `
-            <td class="paper-media" style="padding:16px;width:20%;vertical-align:middle">
-              <div class="one paper-preview">
-                <div class="two" aria-hidden="true">
-                  ${videoHtml}
-                </div>
-                <img src="${paper.imageSrc}" width="160" alt="">
+            <td class="paper-media" style="padding:20px 16px;width:20%;vertical-align:top">
+              <div class="thumb-frame">
+                <img src="${paper.imageSrc}" width="160" height="100" alt="" loading="lazy">
+                ${videoHtml}
               </div>
             </td>
           `;
@@ -388,7 +367,7 @@
 
           // Descriptions and Meta Content Column
           const contentCol = `
-            <td class="paper-body" style="padding:20px;width:75%;vertical-align:middle">
+            <td class="paper-body" style="padding:20px;width:75%;vertical-align:top">
               <a href="${paper.titleUrl}">
                 <span class="papertitle">${paper.title}</span>
               </a>
@@ -399,11 +378,9 @@
               <br>
               ${linksHtml}
               ${bibtexHtml}
-              <p></p>
-              <div class="abstract-container collapsed">
-                <span class="abstract-text">${paper.description}</span>
-                <button type="button" class="link-button abstract-toggle-more" aria-label="Show more of the summary" onclick="toggleAbstract(this)">(more)</button>
-                <button type="button" class="link-button abstract-toggle-less" aria-label="Show less of the summary" onclick="toggleAbstract(this)" style="display: none;">(less)</button>
+              <div class="clamp is-collapsed">
+                <div class="clamp-text" id="summary-paper-${i}">${paper.description}</div>
+                <button type="button" class="link-button clamp-toggle" aria-expanded="false" aria-controls="summary-paper-${i}" onclick="toggleClamp(this)" hidden>Show more <span aria-hidden="true">▾</span></button>
               </div>
             </td>
           `;
@@ -428,14 +405,27 @@
           );
           const linksHtml = linksList.join(' / ');
 
+          const mediaHtml = project.imageSrc ? `
+            <div class="project-media">
+              <div class="thumb-frame">
+                <img src="${project.imageSrc}" width="160" height="100" alt="${(project.imageAlt || '').replace(/"/g, '&quot;')}" loading="lazy">
+              </div>
+            </div>` : '';
+
           card.innerHTML = `
-            <div class="project-title-container">
-              <a href="${project.titleUrl}">
-                <span class="project-title">${project.title}</span>
-              </a>
-              <span class="project-links">${linksHtml}</span>
+            ${mediaHtml}
+            <div class="project-body">
+              <div class="project-title-container">
+                <a href="${project.titleUrl}">
+                  <span class="project-title">${project.title}</span>
+                </a>
+                <span class="project-links">${linksHtml}</span>
+              </div>
+              <div class="clamp is-collapsed">
+                <div class="clamp-text project-description" id="summary-project-${i}">${project.description}</div>
+                <button type="button" class="link-button clamp-toggle" aria-expanded="false" aria-controls="summary-project-${i}" onclick="toggleClamp(this)" hidden>Show more <span aria-hidden="true">▾</span></button>
+              </div>
             </div>
-            <p class="project-description">${project.description}</p>
           `;
           container.appendChild(card);
         });
@@ -504,6 +494,7 @@
             row.classList.add('hidden-paper');
           }
         });
+        measureClamps();
       }
 
       // Calculate and display active paper counts next to category buttons
@@ -580,61 +571,50 @@
         }
       }
 
-      // Collapsible Abstract toggles
-      function toggleAbstract(el) {
-        const container = el.closest('.abstract-container');
-        if (!container) return;
-
-        const text = container.querySelector('.abstract-text');
-        const moreBtn = container.querySelector('.abstract-toggle-more');
-        const lessBtn = container.querySelector('.abstract-toggle-less');
-
-        const isCollapsed = container.classList.contains('collapsed');
-        if (isCollapsed) {
-          container.classList.remove('collapsed');
-          container.classList.add('expanded');
-          moreBtn.style.display = 'none';
-          lessBtn.style.display = 'inline';
-          lessBtn.focus();
-        } else {
-          container.classList.remove('expanded');
-          container.classList.add('collapsed');
-          moreBtn.style.display = 'inline-block';
-          lessBtn.style.display = 'none';
-          moreBtn.focus();
-        }
-      }
-
-      function initAbstractToggles() {
-        const containers = document.querySelectorAll('.abstract-container');
-        containers.forEach(container => {
-          const text = container.querySelector('.abstract-text');
-          const moreBtn = container.querySelector('.abstract-toggle-more');
-
-          // Temporarily uncollapse to check full height
-          container.classList.remove('collapsed');
-          const fullHeight = text.offsetHeight;
-          container.classList.add('collapsed');
-          const clampedHeight = text.offsetHeight;
-
-          // If the text naturally fits in 2 lines or fewer, hide the toggle entirely
-          if (fullHeight <= clampedHeight) {
-            moreBtn.style.display = 'none';
-            container.classList.remove('collapsed');
-          }
+      // Summaries (papers and projects) are clamped to four lines; "Show more" appears only when text is cut off.
+      // Hidden text has no height, so measuring re-runs whenever visibility or width can change.
+      function measureClamps() {
+        document.querySelectorAll('.clamp.is-collapsed').forEach(clamp => {
+          const text = clamp.querySelector('.clamp-text');
+          if (!text.clientHeight) return;            // filtered out or inside a closed section: measure later
+          const truncated = text.scrollHeight > text.clientHeight + 1;
+          clamp.classList.toggle('is-truncated', truncated);
+          clamp.querySelector('.clamp-toggle').hidden = !truncated;
         });
       }
 
-      // Hover previews: a video is fetched only the first time its thumbnail is hovered, then paused on leave
+      function toggleClamp(button) {
+        const clamp = button.closest('.clamp');
+        const expanding = clamp.classList.contains('is-collapsed');
+        clamp.classList.toggle('is-collapsed', !expanding);
+        button.setAttribute('aria-expanded', expanding ? 'true' : 'false');
+        button.innerHTML = expanding
+          ? 'Show less <span aria-hidden="true">▴</span>'
+          : 'Show more <span aria-hidden="true">▾</span>';
+        if (!expanding) measureClamps();
+      }
+
+      // Hover previews: a video is fetched on the first hover and fades in only once it is actually playing,
+      // so the still image never shows through a half-loaded video. Leaving pauses it and shows the image again.
       function initVideoPreviews() {
-        document.querySelectorAll('.paper-preview video[data-src]').forEach(video => {
-          const preview = video.closest('.paper-preview');
-          preview.addEventListener('mouseenter', () => {
+        document.querySelectorAll('.thumb-frame video[data-src]').forEach(video => {
+          const frame = video.closest('.thumb-frame');
+          let hovering = false;
+          video.addEventListener('playing', () => {
+            if (hovering) frame.classList.add('is-playing');
+            else video.pause();
+          });
+          frame.addEventListener('mouseenter', () => {
+            hovering = true;
             if (!video.getAttribute('src')) video.src = video.dataset.src;
             const playing = video.play();
             if (playing) playing.catch(() => {});
           });
-          preview.addEventListener('mouseleave', () => video.pause());
+          frame.addEventListener('mouseleave', () => {
+            hovering = false;
+            frame.classList.remove('is-playing');
+            video.pause();
+          });
         });
       }
 
@@ -643,15 +623,24 @@
         if (typeof papersData !== 'undefined') {
           renderPapers(papersData);
           updateCategoryCounters();
-          initAbstractToggles();
           initVideoPreviews();
-          // Default view: salient (highlighted) papers only. Applied after initAbstractToggles, which needs every row visible to measure it.
+          // Default view: salient (highlighted) papers only
           filterCategory('salient', document.querySelector(".filter-link[onclick*=\"'salient'\"]"));
         }
         if (typeof projectsData !== 'undefined') {
           renderProjects(projectsData);
         }
         initNewsToggle();
+
+        measureClamps();
+        document.querySelectorAll('details').forEach(section => section.addEventListener('toggle', measureClamps));
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(measureClamps, 150);
+        });
+        window.addEventListener('load', measureClamps);
+        if (document.fonts) document.fonts.ready.then(measureClamps);
       });
     </script>
   </body>

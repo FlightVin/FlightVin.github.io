@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="GFS architecture: a client talks to the master for metadata and to replicated chunkservers for data">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="320" height="200" fill="#fff"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#222">
+    <!-- client and master -->
+    <rect x="18" y="18" width="104" height="44" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="70" y="46">Client</text>
+    <rect x="18" y="128" width="104" height="54" rx="5" fill="#fff" stroke="#C41230" stroke-width="2.5"/>
+    <text x="70" y="153">Master</text>
+    <rect x="36" y="161" width="68" height="13" rx="2" fill="#f3f3f3" stroke="#999" stroke-width="1.2"/>
+    <!-- chunkservers -->
+    <rect x="190" y="18" width="112" height="40" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="246" y="44">Primary</text>
+    <rect x="190" y="82" width="112" height="40" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="246" y="108">Replica</text>
+    <rect x="190" y="146" width="112" height="40" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+    <text x="246" y="172">Replica</text>
+  </g>
+  <g fill="none" stroke="#555" stroke-width="2">
+    <!-- metadata lookup -->
+    <line x1="58" y1="62" x2="58" y2="126" marker-end="url(#a)"/>
+    <line x1="82" y1="128" x2="82" y2="64" marker-end="url(#a)"/>
+    <!-- data path -->
+    <line x1="122" y1="34" x2="188" y2="34" marker-end="url(#a)"/>
+    <!-- replication -->
+    <polyline points="302,38 314,38 314,166 304,166" marker-end="url(#a)"/>
+    <line x1="314" y1="102" x2="304" y2="102" marker-end="url(#a)"/>
+    <!-- heartbeats -->
+    <line x1="122" y1="166" x2="188" y2="166" stroke-dasharray="4 4" stroke="#999"/>
+  </g>
+</svg>
