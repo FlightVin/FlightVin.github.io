@@ -14,5 +14,13 @@ const projectsData = [
     "links": [
       { "label": "github", "url": "https://github.com/FlightVin/few-software-engineering-projects" }
     ]
+  },
+  {
+    "title": "LLRacket: Racket-like language compiler targeting LLVM",
+    "titleUrl": "https://github.com/FlightVin/racket-compiler",
+    "description": "Built a compiler in C++ for a statically typed, Racket-like language that lowers to LLVM IR, with hand-written lexing, parsing, semantic analysis, and code generation stages. Implemented static type checking with context-driven type inference, lexically scoped mutable variables, while loops, fixed-size vectors, and first-class functions with mutual recursion, validated against a suite of 180+ test programs including expected type-error cases.",
+    "links": [
+      { "label": "github", "url": "https://github.com/FlightVin/racket-compiler" }
+    ]
   }
 ];
