@@ -12,7 +12,7 @@ const papersData = [
     "links": [
       { "label": "project page", "url": "https://object-react.github.io/" },
       { "label": "arXiv", "url": "https://arxiv.org/abs/2509.09594" },
-      { "label": "twitter", "url": "https://x.com/sourav_garg_/status/1966369557859467487f" }
+      { "label": "twitter", "url": "https://x.com/sourav_garg_/status/1966369557859467487" }
     ],
     "description": "An object-relative control framework for visual navigation using a relative 3D scene graph, enabling more <i>flexible, embodiment-invariant path planning and control</i> that generalizes better across tasks and real-world environments than traditional image-relative methods.",
     "imageSrc": "images/objectreact/image.png",
@@ -20,7 +20,7 @@ const papersData = [
   },
   {
     "title": "SparseLoc: Sparse Open-Set Landmark-based Global Localization for Autonomous Navigation",
-    "titleUrl": "https://reachpranjal.com/sparseloc/",
+    "titleUrl": "https://reachpranjal.github.io/sparseloc/",
     "authors": "Pranjal Paul*, <strong>Vineeth Bhat*</strong>, Tejas Salian, Mohammad Omama, Krishna Murthy Jatavallabhula, Naveen Arulselvan, K. Madhava Krishna",
     "venue": "IROS",
     "year": "2025",
@@ -30,7 +30,7 @@ const papersData = [
     "subtags": ["Localization"],
     "bibtex": "@inproceedings{paul2025sparseloc,\n  title={SparseLoc: Sparse Open-Set Landmark-based Global Localization for Autonomous Navigation},\n  author={Paul, Pranjal and Bhat, Vineeth and Salian, Tejas and Omama, Mohammad and Jatavallabhula, Krishna Murthy and Arulselvan, Naveen and Krishna, K. Madhava},\n  booktitle={IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n  year={2025}\n}",
     "links": [
-      { "label": "project page", "url": "https://reachpranjal.com/sparseloc/" },
+      { "label": "project page", "url": "https://reachpranjal.github.io/sparseloc/" },
       { "label": "arXiv", "url": "https://arxiv.org/abs/2503.23465" }
     ],
     "description": "A global localization system that uses VLMs to build sparse, semantic maps. It achieves localization accuracy comparable to dense LiDAR methods <i>while using 500x fewer points</i>. Deployed in production by <a href=\"https://atimotors.com/\">Ati Motors</a>.",
