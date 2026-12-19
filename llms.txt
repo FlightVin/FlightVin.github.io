@@ -14,7 +14,7 @@ Links: [Email](mailto:vineethb@cs.cmu.edu) | [Scholar](https://scholar.google.co
 - **[Aug 2025]** Our paper [ObjectReact](https://object-react.github.io/) is accepted to [CoRL 2025](https://2025.corl.org/) in Seoul, Korea.
 - **[Jul 2025]** Graduated from [IIIT Hyderabad](https://www.iiit.ac.in/) with an undergrad in CS and as the [Institute Gold Medalist](https://www.thehindu.com/education/colleges/iiit-hyderabad-24th-convocation-2025-529-graduates-gold-medal-awards-and-new-director-announced/article69810924.ece).
 - **[Jun 2025]** Starting out as a software engineer at [Stripe](https://stripe.com/).
-- **[Jun 2025]** Our paper [SparseLoc](https://reachpranjal.github.io/sparseloc/) is accepted as an oral presentation to [IROS 2025](http://iros25.org/) in Hangzhou, China.
+- **[Jun 2025]** Our paper [SparseLoc](https://reachpranjal.github.io/sparseloc/) is accepted as an oral presentation to [IROS 2025](https://web.archive.org/web/20251005151910/http://iros25.org/) in Hangzhou, China.
 - **[Jan 2025]** Research I contributed to as a [SPAR mentee](https://sparai.org/) is accepted as an oral to [ICLR 2025](https://iclr.cc/Conferences/2025), in Singapore!
 
 ## Research
@@ -59,8 +59,8 @@ All posts: https://flightvin.github.io/blogs/
 - [Matrix Decompositions 2](https://flightvin.github.io/blogs/2025-08-19-matrix-decompositions-2/) (2025-08-19): There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.
 - [PCA, Spectral Clustering and t-SNE](https://flightvin.github.io/blogs/2025-07-21-pca-spectral-clustering-and-t-sne/) (2025-07-21): It’s a document on PCA, Spectral Clustering and t-SNE, duh? All of these are used to make sense of the structure of data. More importantly, all of these are…
 - [Matrix Decompositions 1](https://flightvin.github.io/blogs/2025-07-17-matrix-decompositions-1/) (2025-07-17): There are basically 5 (ಐದು / पाँच) types of matrix decompositions that are like super important. I strive to go in depth into all of them.
-- [Trying to Teach Freshmen Robotics 2](https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-2/) (2025-07-15): Find week 1 at Trying to Teach Freshmen Robotics 1.
 - [I went viral on Twitter](https://flightvin.github.io/blogs/2025-07-15-i-went-viral-on-twitter/) (2025-07-15): I also want to flex here, so – I got the gold medal for the highest GPA at IIIT. Here’s a very nice picture from the event.
 - [I earn now, woohoo!](https://flightvin.github.io/blogs/2025-07-15-i-earn-now-woohoo/) (2025-07-15): And, I’ve decided to buy this domain. Gonna port stuff over from my GitHub page.
+- [Trying to Teach Freshmen Robotics 2](https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-2/) (2025-02-28): Find week 1 at Trying to Teach Freshmen Robotics 1.
 - [Enhancing the GFS](https://flightvin.github.io/blogs/2025-07-15-adding-exactly-once-record-append-semantics-to-the-google-file-system/) (2024-12-29): With a collaborator, I implemented the Google File System in about 7,200 lines of Go and made its record appends exactly-once using a modified 2PC protocol.
 - [Trying to Teach Freshmen Robotics 1](https://flightvin.github.io/blogs/2025-07-15-trying-to-teach-freshmen-robotics-1/) (2024-12-25): I recently undertook the task of introducing a bunch of freshmen to robotics. I’ll keep updating this as they progress.
