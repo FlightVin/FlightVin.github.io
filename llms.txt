@@ -1,6 +1,6 @@
 # Vineeth Bhat
 
-> MS in Machine Learning student at CMU, interested in reinforcement learning, post-training and robot learning. Open to Summer 2027 research internships.
+> MS in ML student at CMU, interested in reinforcement learning, robot learning, and pre- and post-training dynamics. Open to Summer 2027 research internships.
 
 First-year [MSML (thesis)](https://ml.cmu.edu/academics/primary-ms-machine-learning-advanced-study-masters) at [CMU MLD](https://www.ml.cmu.edu/) (Fall 2026) advised by Prof. [Max Simchowitz](https://msimchowitz.github.io/), and a [K.C. Mahindra](https://www.kcmet.org/) and [J.N. Tata](https://jntataendowment.org/) Scholar. I'm interested in reinforcement learning, post-training, and robot learning, particularly in understanding the pre- and post-training dynamics of foundation models. I'm also open to research internships in these areas for Summer 2027, so please do [reach out](mailto:vineethb@cs.cmu.edu).
 
