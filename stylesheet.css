@@ -306,13 +306,6 @@ span.highlight {
   display: none;
 }
 
-/* Paper Badges */
-.paper-badge {
-  font-family: var(--font-family);
-  font-size: 12px;
-  font-weight: normal;
-}
-
 /* Paper Authors */
 .paper-authors {
   font-family: var(--font-family);

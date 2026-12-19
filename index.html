@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Vineeth Bhat</title>
+    <title>Vineeth Bhat — CMU MSML</title>
 
     <meta name="author" content="Vineeth Bhat">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -163,16 +163,12 @@
                 <h2 id="publications" style="display: inline-block; margin: 0;">Research</h2>
               </summary>
 
-              <!-- Category Filters -->
+              <!-- Paper Filters -->
               <div class="filter-container" role="group" aria-label="Filter papers">
                 <span id="filter-hint" class="filter-hint" style="font-size: 12px; font-family: var(--font-family); color: var(--text-color);">Showing salient papers.</span>
                 <button type="button" class="link-button filter-link active" aria-pressed="true" onclick="filterCategory('salient', this)">Salient</button>
                 <span class="filter-separator">/</span>
                 <button type="button" class="link-button filter-link" aria-pressed="false" onclick="filterCategory('all', this)">All</button>
-                <span class="filter-separator">/</span>
-                <button type="button" class="link-button filter-link" aria-pressed="false" onclick="filterCategory('robotics', this)">Robotics</button>
-                <span class="filter-separator">/</span>
-                <button type="button" class="link-button filter-link" aria-pressed="false" onclick="filterCategory('ai-safety', this)">AI safety</button>
               </div>
 
               <table class="papers-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
@@ -294,7 +290,6 @@
           const tr = document.createElement('tr');
           const highlightClass = paper.highlight ? 'highlighted-paper' : '';
           tr.className = `paper-row ${highlightClass}`;
-          tr.setAttribute('data-categories', (paper.categories || []).join(' '));
           
           if (paper.highlight) {
             tr.setAttribute('bgcolor', '#ffffd0');
@@ -328,9 +323,6 @@
           }
           const linksHtml = linksList.join(' / ');
 
-          // Optional Paper Type
-          const paperTypeHtml = paper.paperType ? ` (<i>${paper.paperType}</i>)` : '';
-
           // Collapsible BibTeX section
           let bibtexHtml = '';
           if (paper.bibtex) {
@@ -345,28 +337,8 @@
             `;
           }
 
-          // Dynamic Badges (e.g. [Oral], [Robotics])
-          let badgesHtml = '';
-          if (paper.paperType) {
-            badgesHtml += ` <span class="paper-badge">[${paper.paperType}]</span>`;
-          }
-          if (paper.categories) {
-            paper.categories.forEach(cat => {
-              let label = '';
-              if (cat === 'robotics') label = 'Robotics';
-              else if (cat === 'ai-safety') label = 'AI safety';
-              else {
-                label = cat.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-              }
-              badgesHtml += ` <span class="paper-badge">[${label}]</span>`;
-            });
-          }
-          // Dynamic Subtags (e.g. [Robot learning], [Navigation], [Localization])
-          if (paper.subtags) {
-            paper.subtags.forEach(subtag => {
-              badgesHtml += ` <span class="paper-badge">[${subtag}]</span>`;
-            });
-          }
+          // Orals are the only distinction noted beside the venue
+          const oralHtml = paper.paperType ? ` <strong>(${paper.paperType})</strong>` : '';
 
           // Descriptions and Meta Content Column
           const contentCol = `
@@ -377,7 +349,7 @@
               <br>
               <span class="paper-authors">${paper.authors}</span>
               <br>
-              <em>${paper.venue}</em>, ${paper.year}${badgesHtml}
+              <em>${paper.venue}</em>, ${paper.year}${oralHtml}
               <br>
               ${linksHtml}
               ${bibtexHtml}
@@ -490,9 +462,7 @@
 
         const rows = document.querySelectorAll('.paper-row');
         rows.forEach(row => {
-          const match = category === 'all'
-            || (onlyHighlighted && row.classList.contains('highlighted-paper'))
-            || (row.getAttribute('data-categories') || '').split(' ').includes(category);
+          const match = category === 'all' || (onlyHighlighted && row.classList.contains('highlighted-paper'));
           if (match) {
             row.classList.remove('hidden-paper');
           } else {
@@ -502,45 +472,14 @@
         measureClamps();
       }
 
-      // Calculate and display active paper counts next to category buttons
+      // Show paper counts next to the Salient / All filters
       function updateCategoryCounters() {
         if (typeof papersData === 'undefined') return;
-
-        const counts = {
-          salient: papersData.filter(paper => paper.highlight).length,
-          all: papersData.length,
-          robotics: 0,
-          'ai-safety': 0
-        };
-
-        papersData.forEach(paper => {
-          if (paper.categories) {
-            paper.categories.forEach(cat => {
-              if (counts[cat] !== undefined) {
-                counts[cat]++;
-              }
-            });
-          }
-        });
-
-        const buttons = document.querySelectorAll('.filter-link');
-        buttons.forEach(btn => {
-          const onclickAttr = btn.getAttribute('onclick') || '';
-          const match = onclickAttr.match(/filterCategory\('([^']+)'/);
-          if (match) {
-            const catName = match[1];
-            const count = counts[catName] !== undefined ? counts[catName] : 0;
-            
-            let label = '';
-            if (catName === 'salient') label = 'Salient';
-            else if (catName === 'all') label = 'All';
-            else if (catName === 'robotics') label = 'Robotics';
-            else if (catName === 'ai-safety') label = 'AI safety';
-            else {
-              label = catName.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-            }
-            btn.innerHTML = `${label} (${count})`;
-          }
+        const counts = { salient: papersData.filter(paper => paper.highlight).length, all: papersData.length };
+        const labels = { salient: 'Salient', all: 'All' };
+        document.querySelectorAll('.filter-link').forEach(btn => {
+          const match = (btn.getAttribute('onclick') || '').match(/filterCategory\('([^']+)'/);
+          if (match && counts[match[1]] !== undefined) btn.innerHTML = `${labels[match[1]]} (${counts[match[1]]})`;
         });
       }
 
