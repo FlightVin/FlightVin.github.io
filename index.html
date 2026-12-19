@@ -116,10 +116,10 @@
           <td style="padding:0px">
             
             <!-- Bio & Profile Section -->
-            <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+            <table class="bio-table" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
               <tbody>
                 <tr style="padding:0px">
-                  <td style="padding:2.5%;width:63%;vertical-align:middle">
+                  <td class="bio-text" style="padding:2.5%;width:63%;vertical-align:middle">
                     <p class="name" style="text-align: center;">
                       Vineeth Bhat
                     </p>
@@ -139,7 +139,7 @@
                       <a href="data/resume.pdf">Resume</a>
                     </p>
                   </td>
-                  <td style="padding:2.5%;width:37%;max-width:37%">
+                  <td class="bio-photo" style="padding:2.5%;width:37%;max-width:37%">
                     <a href="images/vineeth-bhat.jpeg">
                       <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="images/vineeth-bhat.jpeg" class="hoverZoomLink">
                     </a>
@@ -187,7 +187,7 @@
                 <a href="javascript:void(0)" class="filter-link" onclick="filterCategory('ai-safety', this)">AI safety</a>
               </div>
 
-              <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+              <table class="papers-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
                 <tbody id="papers-container">
                   <!-- Generated dynamically via JS -->
                 </tbody>
@@ -283,7 +283,7 @@
           }
 
           const mediaCol = `
-            <td style="padding:16px;width:20%;vertical-align:middle">
+            <td class="paper-media" style="padding:16px;width:20%;vertical-align:middle">
               <div class="one paper-preview">
                 <div class="two">
                   ${videoHtml}
@@ -344,7 +344,7 @@
 
           // Descriptions and Meta Content Column
           const contentCol = `
-            <td style="padding:20px;width:75%;vertical-align:middle">
+            <td class="paper-body" style="padding:20px;width:75%;vertical-align:middle">
               <a href="${paper.titleUrl}">
                 <span class="papertitle">${paper.title}</span>
               </a>

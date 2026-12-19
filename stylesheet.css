@@ -339,6 +339,56 @@ span.highlight {
 }
 
 @media (max-width: 600px) {
+  /* Bio: stack the photo above the text instead of squeezing two columns */
+  .bio-table,
+  .bio-table tbody {
+    display: block;
+  }
+  .bio-table tr {
+    display: flex;
+    flex-direction: column;
+  }
+  .bio-table td {
+    display: block;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 16px !important;
+  }
+  .bio-table td.bio-photo {
+    order: -1;
+    text-align: center;
+    padding-top: 24px !important;
+  }
+  .bio-table td.bio-photo img {
+    width: 160px !important;
+    max-width: 160px !important;
+  }
+  .bio-table .name {
+    padding-top: 12px;
+  }
+
+  /* Papers: image above the text, full width for titles and authors */
+  .papers-table,
+  .papers-table tbody,
+  .papers-table .paper-row {
+    display: block;
+  }
+  .papers-table .paper-row {
+    margin-bottom: 12px;
+  }
+  .papers-table td.paper-media,
+  .papers-table td.paper-body {
+    display: block;
+    width: auto !important;
+    padding: 12px 16px !important;
+  }
+  .papers-table td.paper-media {
+    padding-bottom: 0 !important;
+  }
+  .papers-table .paper-preview.one {
+    height: auto;
+  }
+
   .social-links-bar {
     justify-content: center;
   }
