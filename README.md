@@ -2,7 +2,7 @@ The template for this website was appropriated and modified from the source code
 
 ## Search engines and AI agents
 
-`sitemap.xml`, `llms.txt`, the blog's Atom feed (`blogs/feed.xml`), the feed links in each page and the `<noscript>` copies of the papers and projects in `index.html` are generated. After changing `index.html`, `data/*.js` or a blog post, run:
+`sitemap.xml`, `llms.txt`, the blog's Atom feed (`blogs/feed.xml`), the chronological archive in the blog pages, the feed links in each page and the `<noscript>` copies of the papers and projects in `index.html` are generated. After changing `index.html`, `data/*.js` or a blog post, run:
 
 ```bash
 python3 tools/build_seo.py

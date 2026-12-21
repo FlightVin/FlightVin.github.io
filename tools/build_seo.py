@@ -5,6 +5,7 @@ Writes:
   sitemap.xml      every public page, with last-modified dates (for search engines)
   llms.txt         a Markdown summary of the site (for AI agents; see llmstxt.org)
   blogs/feed.xml   an Atom feed of the blog, with one-line summaries (for feed readers and agents)
+  blog pages       the chronological archive shared by the index and individual posts
   index.html       plain-HTML <noscript> copies of the papers and projects, which the
                page otherwise renders with JavaScript that most AI crawlers never run
 
@@ -143,10 +144,34 @@ def projects_noscript(projects):
 
 
 def fill_marker(index, name, block):
-    pattern = re.compile(r'(<!-- seo:%s -->).*?(<!-- /seo:%s -->)' % (name, name), re.S)
+    pattern = re.compile(r'^([ \t]*)(<!-- seo:%s -->).*?(<!-- /seo:%s -->)' % (name, name), re.M | re.S)
     if not pattern.search(index):
         sys.exit(f'build_seo: marker <!-- seo:{name} --> missing from index.html')
-    return pattern.sub(lambda m: m.group(1) + '\n    ' + block + '\n    ' + m.group(2), index)
+    return pattern.sub(lambda m: f'{m[1]}{m[2]}\n{m[1]}{block}\n{m[1]}{m[3]}', index)
+
+
+def build_blog_archive(posts, current_slug=None):
+    prefix = '../' if current_slug else ''
+    items = []
+    for post in posts:
+        date = post['date']
+        current = ' aria-current="page"' if post['slug'] == current_slug else ''
+        href = html.escape(f'{prefix}{post["slug"]}/')
+        title = html.escape(post['title'])
+        items.append(
+            f'            <li><time class="news-date" datetime="{date}">{date}</time> '
+            f'&nbsp;<a href="{href}"{current}>{title}</a></li>')
+    return (
+        '<aside class="blog-content blog-archive-panel" aria-label="Blog archive">\n'
+        '        <hr class="wp-block-separator has-alpha-channel-opacity" />\n'
+        '        <details id="blog-date-archive">\n'
+        '          <summary>All posts by date</summary>\n'
+        '          <h3 class="blog-archive-heading">All posts by date</h3>\n'
+        '          <ul class="blog-archive">\n'
+        + '\n'.join(items)
+        + '\n          </ul>\n'
+        '        </details>\n'
+        '      </aside>')
 
 
 def build_llms(home, papers, projects, posts):
@@ -233,6 +258,11 @@ def main(argv):
     pages = ['blogs/index.html'] + [post['path'] for post in posts]      # pages other than the homepage
     pages_old = {rel: read(rel) for rel in pages}
     pages_new = {rel: with_feed_link(text) for rel, text in pages_old.items()}
+    blog_index = 'blogs/index.html'
+    pages_new[blog_index] = fill_marker(pages_new[blog_index], 'blog-archive', build_blog_archive(posts))
+    for post in posts:
+        path = post['path']
+        pages_new[path] = fill_marker(pages_new[path], 'blog-archive', build_blog_archive(posts, post['slug']))
 
     index_old = read('index.html')
     index_new = with_feed_link(index_old)
