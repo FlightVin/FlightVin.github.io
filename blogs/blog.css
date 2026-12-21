@@ -150,6 +150,60 @@
   font-size: 16px;
 }
 
+.blog-year > summary > h3 {
+  display: inline;
+  margin: 0;
+}
+
+.blog-with-archive > .blog-topbar {
+  max-width: none;
+  margin: 15px 0 0;
+  padding: 0;
+}
+
+.blog-archive-heading {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .blog-reading-column .wp-block-list .wp-block-list { padding-inline-start: 1.25em; }
+}
+
+@media (min-width: 768px) {
+  .blog-with-archive { max-width: 1080px; }
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+  .blog-reading-column { grid-area: 1 / 2; }
+  .blog-archive-panel {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    margin-top: 18px;
+    padding-right: 16px;
+    border-right: 1px solid var(--border-color);
+  }
+  .blog-archive-panel > hr { display: none; }
+  .blog-archive-panel [open] > summary { display: none; }
+  .blog-archive-panel .blog-archive-heading { display: block; margin: 0 0 12px; }
+  .blog-archive-panel .blog-archive { list-style: none; margin: 0; padding: 0; }
+  .blog-archive-panel li { margin-bottom: 12px; line-height: 1.4; }
+  .blog-archive-panel li:last-child { margin-bottom: 0; }
+  .blog-archive-panel li a { display: block; font-size: 14px; line-height: inherit; }
+  .blog-archive-panel .news-date { font-size: 12px; }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .blog-archive-panel { opacity: 0.86; }
+  .blog-archive-panel:hover,
+  .blog-archive-panel:focus-within { opacity: 1; }
+}
+
 .blog-footer {
   margin-top: 40px;
   padding-top: 12px;
