@@ -192,7 +192,7 @@ def build_feed(posts):
     return ('<?xml version="1.0" encoding="utf-8"?>\n'
             '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">\n'
             "  <title>Vineeth's blog</title>\n"
-            "  <subtitle>Vineeth Bhat's notes on linear algebra, probability, statistics and systems.</subtitle>\n"
+            "  <subtitle>Vineeth Bhat's notes and blogs on machine learning and systems.</subtitle>\n"
             f'  <link rel="self" type="application/atom+xml" href="{FEED_URL}"/>\n'
             f'  <link rel="alternate" type="text/html" href="{SITE}/blogs/"/>\n'
             f'  <id>{SITE}/blogs/</id>\n'
