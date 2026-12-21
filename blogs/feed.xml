@@ -5,12 +5,20 @@
   <link rel="self" type="application/atom+xml" href="https://flightvin.github.io/blogs/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/"/>
   <id>https://flightvin.github.io/blogs/</id>
-  <updated>2025-10-05T14:49:19Z</updated>
+  <updated>2026-12-20T12:00:00-05:00</updated>
   <author>
     <name>Vineeth Bhat</name>
     <uri>https://flightvin.github.io/</uri>
   </author>
   <icon>https://flightvin.github.io/images/favicon/apple-touch-icon.png</icon>
+  <entry>
+    <title>Building a Persistent AI Research Agent on a Slurm Cluster</title>
+    <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/"/>
+    <id>https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/</id>
+    <published>2026-12-20T12:00:00-05:00</published>
+    <updated>2026-12-20T12:00:00-05:00</updated>
+    <summary type="text">How I use Slurm, Git and a few short documents to keep a research project going across queue delays, failures and fresh agent sessions.</summary>
+  </entry>
   <entry>
     <title>Confidence and Errors (Framework of Frequentist Hypothesis Testing)</title>
     <link rel="alternate" type="text/html" href="https://flightvin.github.io/blogs/2025-10-05-confidence-and-errors-framework-of-frequentist-hypothesis-testing/"/>

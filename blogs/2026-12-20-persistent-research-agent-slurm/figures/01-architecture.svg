@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="565" viewBox="0 0 720 565" role="img" aria-labelledby="title desc"><title id="title">Where things run</title><desc id="desc">The laptop exchanges project code and tinker branches with Babel via Git. The ae CLI submits jobs over SSH and retrieves small results. Checkpoints stay on Babel.</desc><defs>
+<marker id="a172d40" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#172d40"/></marker>
+<marker id="a1753a1" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#1753a1"/></marker>
+<marker id="a006958" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#006958"/></marker>
+<marker id="aae411e" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ae411e"/></marker>
+<marker id="a475f72" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#475f72"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="563" rx="9" fill="white" stroke="#b3c1ca" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="26" y="41" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#172d40">Where things run</text>
+<text x="693" y="40" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1753a1">FIG. 01</text>
+<path d="M25 62H695" stroke="#c1cdd6" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="none"/>
+<rect x="215" y="86" width="290" height="72" rx="6" fill="#edf5ff" stroke="#1753a1" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="360.0" y="114" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#1753a1">Git remote</text>
+<text x="360.0" y="140" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#1753a1">project + tinker branches</text>
+<rect x="24" y="205" width="248" height="333" rx="9" fill="#f4f7fa" stroke="#8396a4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="148" y="238" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#172d40">Laptop</text>
+<rect x="448" y="205" width="248" height="333" rx="9" fill="#f4f7fa" stroke="#8396a4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="572" y="238" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#172d40">CMU Babel</text>
+<path d="M136 205V110H215" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<path d="M215 136H162V205" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<path d="M505 110H584V205" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<path d="M558 205V136H505" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<rect x="39" y="258" width="218" height="72" rx="6" fill="white" stroke="#172d40" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="148.0" y="286" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#172d40">Orchestrator</text>
+<text x="148.0" y="312" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#172d40">Claude Code</text>
+<rect x="39" y="369" width="218" height="72" rx="6" fill="white" stroke="#172d40" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="148.0" y="397" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#172d40">Local CLI</text>
+<text x="148.0" y="423" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#172d40">ae  /  ae-watch</text>
+<path d="M148 330V369" stroke="#172d40" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a172d40)"/>
+<text x="148" y="481" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172d40">Study files</text>
+<text x="148" y="509" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">research/&lt;ws&gt;/</text>
+<rect x="463" y="258" width="218" height="72" rx="6" fill="white" stroke="#172d40" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="572.0" y="286" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#172d40">Slurm</text>
+<text x="572.0" y="312" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#172d40">sbatch  /  sacct</text>
+<rect x="463" y="369" width="218" height="72" rx="6" fill="white" stroke="#172d40" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="572.0" y="397" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#172d40">Compute nodes</text>
+<text x="572.0" y="423" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#172d40">runs + tinkers</text>
+<path d="M572 330V369" stroke="#172d40" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a172d40)"/>
+<text x="572" y="481" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172d40">Cluster storage</text>
+<text x="572" y="509" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">data + checkpoints</text>
+<path d="M257 389H296V295H463" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="377" y="283" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#1753a1">submit / query</text>
+<path d="M463 413H257" stroke="#006958" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a006958)"/>
+<text x="360" y="401" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#006958">ae harvest</text>
+<text x="360" y="441" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#006958">small results</text>
+</svg>

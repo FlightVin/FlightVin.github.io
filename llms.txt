@@ -41,6 +41,7 @@ Papers marked "salient" are the most representative.
 
 All posts: https://flightvin.github.io/blogs/ (Atom feed: https://flightvin.github.io/blogs/feed.xml)
 
+- [Building a Persistent AI Research Agent on a Slurm Cluster](https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/) (2026-12-20): How I use Slurm, Git and a few short documents to keep a research project going across queue delays, failures and fresh agent sessions.
 - [Confidence and Errors (Framework of Frequentist Hypothesis Testing)](https://flightvin.github.io/blogs/2025-10-05-confidence-and-errors-framework-of-frequentist-hypothesis-testing/) (2025-10-05): I wanted to note down Type I and II errors, p-values and confidence intervals.
 - [Information Theory](https://flightvin.github.io/blogs/2025-10-05-information-theory/) (2025-10-05): Basic principles of information theory – entropy, KL divergence.
 - [Estimation Theory (The Principles of Statistical Parameter Estimation)](https://flightvin.github.io/blogs/2025-09-14-estimation-theory-the-principles-of-statistical-parameter-estimation/) (2025-09-14): As an introduction to ML, I need to understand estimation theory – MLE, MAP and Bayesian Estimation.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="551" viewBox="0 0 720 551" role="img" aria-labelledby="title desc"><title id="title">When does the agent wake up?</title><desc id="desc">The agent starts ae-watch. Three sacct checks show job 102 pending, running and failed. The watcher exits on failure, waking the agent to inspect the logs and re-arm it.</desc><defs>
+<marker id="a172d40" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#172d40"/></marker>
+<marker id="a1753a1" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#1753a1"/></marker>
+<marker id="a006958" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#006958"/></marker>
+<marker id="aae411e" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ae411e"/></marker>
+<marker id="a475f72" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#475f72"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="549" rx="9" fill="white" stroke="#b3c1ca" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="26" y="41" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#172d40">When does the agent wake up?</text>
+<text x="693" y="40" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1753a1">FIG. 03</text>
+<path d="M25 62H695" stroke="#c1cdd6" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="none"/>
+<rect x="24" y="84" width="172" height="47" rx="6" fill="#f4f7fa" stroke="#91a3af" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="110" y="114" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172d40">Orchestrator</text>
+<path d="M110 131V521" stroke="#9caeba" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="none"/>
+<rect x="274" y="84" width="172" height="47" rx="6" fill="#f4f7fa" stroke="#91a3af" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="360" y="114" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172d40">ae-watch</text>
+<path d="M360 131V521" stroke="#9caeba" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="none"/>
+<rect x="524" y="84" width="172" height="47" rx="6" fill="#f4f7fa" stroke="#91a3af" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="610" y="114" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#172d40">Slurm</text>
+<path d="M610 131V521" stroke="#9caeba" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="none"/>
+<path d="M110 172H360" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="235.0" y="161" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">start watcher</text>
+<rect x="86" y="194" width="48" height="204" rx="6" fill="#f4f7fa" stroke="#a0b2bd" stroke-width="1.6" stroke-dasharray="none"/>
+<g transform="translate(117 296) rotate(-90)">
+<text x="0" y="0" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#475f72">idle</text>
+</g>
+<path d="M360 220H610" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="485.0" y="209" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">sacct · job 102</text>
+<circle cx="360" cy="220" r="5" fill="white" stroke="#1753a1" stroke-width="3"/>
+<path d="M610 260H360" stroke="#475f72" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#a475f72)"/>
+<text x="485" y="250" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#475f72">PENDING</text>
+<path d="M360 304H610" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="485.0" y="293" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">sacct · job 102</text>
+<circle cx="360" cy="304" r="5" fill="white" stroke="#1753a1" stroke-width="3"/>
+<path d="M610 344H360" stroke="#006958" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#a006958)"/>
+<text x="485" y="334" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#006958">RUNNING</text>
+<path d="M360 388H610" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="485.0" y="377" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">sacct · job 102</text>
+<circle cx="360" cy="388" r="5" fill="white" stroke="#1753a1" stroke-width="3"/>
+<path d="M610 428H360" stroke="#ae411e" stroke-width="2.2" fill="none" stroke-dasharray="6 5" marker-end="url(#aae411e)"/>
+<text x="485" y="418" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#ae411e">FAILED</text>
+<path d="M360 445H110" stroke="#ae411e" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#aae411e)"/>
+<text x="235.0" y="434" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#ae411e">exit · FAIL (102)</text>
+<text x="110" y="478" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172d40">Inspect logs</text>
+<path d="M110 521H360" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="235.0" y="510" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">re-arm</text>
+</svg>

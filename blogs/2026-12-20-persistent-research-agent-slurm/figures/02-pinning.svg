@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="507" viewBox="0 0 720 507" role="img" aria-labelledby="title desc"><title id="title">What survives a code change?</title><desc id="desc">Job 101 runs code A even after the branch moves to B. A notes-only edit preserves the code ID. Both code ID and recipe hash determine the run directory.</desc><defs>
+<marker id="a172d40" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#172d40"/></marker>
+<marker id="a1753a1" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#1753a1"/></marker>
+<marker id="a006958" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#006958"/></marker>
+<marker id="aae411e" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ae411e"/></marker>
+<marker id="a475f72" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#475f72"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="505" rx="9" fill="white" stroke="#b3c1ca" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="26" y="41" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#172d40">What survives a code change?</text>
+<text x="693" y="40" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1753a1">FIG. 02</text>
+<path d="M25 62H695" stroke="#c1cdd6" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="none"/>
+<text x="28" y="103" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#172d40">Working branch</text>
+<path d="M232 97H683" stroke="#475f72" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a475f72)"/>
+<circle cx="256" cy="97" r="17" fill="white" stroke="#1753a1" stroke-width="3"/>
+<text x="256" y="104" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#1753a1">A</text>
+<circle cx="487" cy="97" r="17" fill="white" stroke="#1753a1" stroke-width="3"/>
+<text x="487" y="104" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#1753a1">B</text>
+<text x="368" y="87" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="400" text-anchor="middle" fill="#475f72">edit train.py</text>
+<path d="M256 115V185" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="271" y="155" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#1753a1">ae submit</text>
+<text x="28" y="223" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#172d40">Job 101</text>
+<rect x="171" y="185" width="170" height="72" rx="6" fill="#edf5ff" stroke="#1753a1" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="256.0" y="213" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#1753a1">Queued</text>
+<text x="256.0" y="239" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#1753a1">code A</text>
+<rect x="376" y="185" width="137" height="72" rx="6" fill="#edf5ff" stroke="#1753a1" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="444.5" y="213" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#1753a1">Running</text>
+<text x="444.5" y="239" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#1753a1">code A</text>
+<rect x="548" y="185" width="146" height="72" rx="6" fill="#edf5ff" stroke="#1753a1" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="621.0" y="213" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#1753a1">Requeued</text>
+<text x="621.0" y="239" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#1753a1">code A</text>
+<path d="M341 221h35" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<path d="M513 221h35" stroke="#1753a1" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a1753a1)"/>
+<text x="28" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#172d40">What changed?</text>
+<text x="357" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172d40">Code ID</text>
+<text x="495" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172d40">Recipe hash</text>
+<text x="627" y="309" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172d40">Run key</text>
+<rect x="24" y="322" width="672" height="51" rx="0" fill="#f4f7fa" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="36" y="355" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#172d40">Research notes only</text>
+<text x="357" y="355" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#006958">same</text>
+<text x="495" y="355" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#006958">same</text>
+<text x="627" y="355" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#006958">same</text>
+<rect x="24" y="374" width="672" height="51" rx="0" fill="white" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="36" y="407" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#172d40">Experiment recipe</text>
+<text x="357" y="407" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#006958">same</text>
+<text x="495" y="407" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">changes</text>
+<text x="627" y="407" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">changes</text>
+<rect x="24" y="426" width="672" height="51" rx="0" fill="#f4f7fa" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="36" y="459" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#172d40">Training code</text>
+<text x="357" y="459" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">changes</text>
+<text x="495" y="459" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#006958">same</text>
+<text x="627" y="459" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#1753a1">changes</text>
+</svg>

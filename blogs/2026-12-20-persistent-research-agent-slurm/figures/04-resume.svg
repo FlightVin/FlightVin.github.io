@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="554" viewBox="0 0 720 554" role="img" aria-labelledby="title desc"><title id="title">Picking up an interrupted study</title><desc id="desc">A fresh session reads the workspace and checks newer evidence against the handover. With a changed evaluator it compares sample IDs before deciding whether to run more jobs.</desc><defs>
+<marker id="a172d40" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#172d40"/></marker>
+<marker id="a1753a1" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#1753a1"/></marker>
+<marker id="a006958" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#006958"/></marker>
+<marker id="aae411e" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ae411e"/></marker>
+<marker id="a475f72" markerWidth="7" markerHeight="7" refX="6.7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#475f72"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="552" rx="9" fill="white" stroke="#b3c1ca" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="26" y="41" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#172d40">Picking up an interrupted study</text>
+<text x="693" y="40" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1753a1">FIG. 04</text>
+<path d="M25 62H695" stroke="#c1cdd6" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="none"/>
+<rect x="188" y="84" width="344" height="72" rx="6" fill="#edf5ff" stroke="#1753a1" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="360.0" y="112" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#1753a1">Fresh session</text>
+<text x="360.0" y="138" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#1753a1">ae -w demo bootstrap</text>
+<path d="M360 156V181H183V207" stroke="#172d40" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a172d40)"/>
+<path d="M360 181H537V207" stroke="#172d40" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a172d40)"/>
+<rect x="24" y="207" width="318" height="148" rx="6" fill="#f4f7fa" stroke="#91a3af" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="183" y="239" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#172d40">Read the workspace</text>
+<text x="183" y="273" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">PROJECT.md + amendments</text>
+<text x="183" y="303" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">STATE.md + CHECKLIST.md</text>
+<text x="183" y="333" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">latest handover</text>
+<rect x="378" y="207" width="318" height="148" rx="6" fill="#f4f7fa" stroke="#91a3af" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="537" y="239" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#172d40">Check the evidence</text>
+<text x="537" y="273" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">LEDGER.jsonl → job ID</text>
+<text x="537" y="303" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">Slurm → job state</text>
+<text x="537" y="333" font-family="Consolas, Liberation Mono, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#475f72">Git + result files</text>
+<path d="M183 355V381H537V355" stroke="#172d40" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="none"/>
+<path d="M360 381V407" stroke="#172d40" stroke-width="2.2" fill="none" stroke-dasharray="none" marker-end="url(#a172d40)"/>
+<rect x="24" y="407" width="672" height="124" rx="6" fill="#e6f7f2" stroke="#006958" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="360" y="440" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006958">The aggregate changed after an evaluator edit.</text>
+<text x="360" y="474" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#172d40">Compare the evaluated IDs before scheduling another run.</text>
+<text x="360" y="508" font-family="Consolas, Liberation Mono, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#006958">old_ids − new_ids     /     new_ids − old_ids</text>
+</svg>

@@ -1,0 +1,421 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Building a Persistent AI Research Agent on a Slurm Cluster | Vineeth Bhat</title>
+    <meta name="author" content="Vineeth Bhat">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="only light">
+    <!-- Link previews -->
+    <meta name="description" content="How I use Slurm, Git and a few short documents to keep a research project going across queue delays, failures and fresh agent sessions.">
+    <link rel="canonical" href="https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/">
+    <link rel="alternate" type="application/atom+xml" title="Vineeth's blog" href="https://flightvin.github.io/blogs/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Vineeth Bhat">
+    <meta property="og:title" content="Vineeth&#x27;s blog: Building a Persistent AI Research Agent on a Slurm Cluster, Dec 2026">
+    <meta property="og:description" content="How I use Slurm, Git and a few short documents to keep a research project going across queue delays, failures and fresh agent sessions.">
+    <meta property="og:url" content="https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://flightvin.github.io/images/vineeth-bhat.jpeg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+    <meta property="og:image:alt" content="Photo of Vineeth Bhat">
+    <meta property="article:published_time" content="2026-12-20T12:00:00-05:00">
+    <meta property="article:author" content="https://flightvin.github.io/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@vin_bhat">
+    <meta name="twitter:creator" content="@vin_bhat">
+    <meta name="twitter:title" content="Vineeth&#x27;s blog: Building a Persistent AI Research Agent on a Slurm Cluster, Dec 2026">
+    <meta name="twitter:description" content="How I use Slurm, Git and a few short documents to keep a research project going across queue delays, failures and fresh agent sessions.">
+    <meta name="twitter:image" content="https://flightvin.github.io/images/vineeth-bhat.jpeg">
+    <meta name="twitter:image:alt" content="Photo of Vineeth Bhat">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building a Persistent AI Research Agent on a Slurm Cluster", "description": "How I use Slurm, Git and a few short documents to keep a research project going across queue delays, failures and fresh agent sessions.", "datePublished": "2026-12-20T12:00:00-05:00", "url": "https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/", "mainEntityOfPage": "https://flightvin.github.io/blogs/2026-12-20-persistent-research-agent-slurm/", "image": "https://flightvin.github.io/images/vineeth-bhat.jpeg", "author": {"@type": "Person", "name": "Vineeth Bhat", "url": "https://flightvin.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Vineeth's blog", "url": "https://flightvin.github.io/blogs/"}}</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNFTP289PZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FNFTP289PZ');
+    </script>
+    <link rel="shortcut icon" href="../../images/favicon/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../images/favicon/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="../../blogs/blog.css">
+    <style>
+      .slurm-post code { overflow-wrap: anywhere; }
+      .slurm-post figure img { display: block; width: 100%; height: auto; }
+      .slurm-post pre {
+        padding: 12px 14px;
+        border-radius: 3px;
+        background-color: var(--bibtex-bg);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .slurm-post pre code { padding: 0; }
+      .slurm-post figcaption {
+        margin-top: 8px;
+        color: var(--text-color);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .slurm-post h3 { scroll-margin-top: 16px; }
+      @media (max-width: 600px) {
+        .slurm-post th:first-child { width: 38%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blog-topbar">
+      <a href="../">&larr; All blogs</a>
+    </div>
+    <main class="blog-container">
+      <h1 class="blog-title">Building a Persistent AI Research Agent on a Slurm Cluster</h1>
+      <p class="blog-meta"><a href="../../">Vineeth Bhat</a> &middot; <time datetime="2026-12-20T12:00:00-05:00">2026-12-20</time></p>
+      <article class="blog-content slurm-post">
+<nav aria-label="Contents">
+  <ol>
+    <li><a href="#whats-there">What’s there?</a></li>
+    <li><a href="#as-always-a-little-bit-of-background">As always, a little bit of background</a></li>
+    <li><a href="#architecture">Where do I run the agent?</a></li>
+    <li><a href="#which-version-of-my-code-ran">Which version of my code am I running?</a></li>
+    <li><a href="#why-should-i-pay-a-language-model-to-wait">Why should I pay an LLM to wait?</a></li>
+    <li><a href="#what-should-survive-a-context-reset">What happens when I run out of context?</a></li>
+    <li><a href="#i-made-the-instructions-too-long">I made the instructions too long</a></li>
+    <li><a href="#trying-it-out">Trying it out</a></li>
+    <li><a href="#final-thoughts">Final thoughts</a></li>
+    <li><a href="#sources-and-code">Sources and code</a></li>
+  </ol>
+</nav>
+
+<h3 id="whats-there">What’s there?</h3>
+
+<p>I found maintaining pre-emptible jobs quite tiresome (<em>and increasingly annoying</em>), and I wanted to embrace the full extent of agentic engineering where I could give Claude (<em>ehem, well <a href="https://x.com/Sam_McCandlish/status/2134118897267728668">not anymore</a></em>) a graph of my hypotheses and have it carry them out with precision.</p>
+
+<p>What do I mean by a graph of hypotheses?</p>
+
+<p>Say, I hypothesize that doing A improves the performance of my model. Now, I have a bunch of hypotheses as to <em>why</em> doing A would improve the performance of my model, each of which I would like to test out individually. Evidently, if doing A doesn’t improve the performance of my model, I’d have very little interest in figuring out why it does.</p>
+
+<p>And, I’d probably have a whole other set of experiments that I’d want to run in the event that it doesn’t.</p>
+
+<p>I’d like to be able to specify all of this, go about doing other things (<em>possibly coming up with more hypotheses and adding onto this graph</em>), and have the agent figure out the implementation details, run the experiments, maintain them, analyse the results and document its findings.</p>
+
+<p>Sounds fairly doable given the capabilities of the current generation of coding agents, no?</p>
+
+<p>Well, there are a bunch of small, seemingly trivial things that one needs to take care of whilst doing this. I’ve tried to address some of these in <a href="https://github.com/FlightVin/slurm-agentic-engineering/tree/58e81aae78d068d76885bf75b455b98f8eda3574"><code>slurm-agentic-engineering</code></a>, and figured that I might as well write about them:)</p>
+
+<p>I use Claude Code in the following exposition and run my experiments on Babel, a compute cluster at CMU. I’ve also made up the job IDs, durations, etc. that I use in this blog.</p>
+
+<h3 id="as-always-a-little-bit-of-background">As always, a little bit of background</h3>
+
+<p>(<em>Feel free to skip this bit if you’ve used Slurm.</em>)</p>
+
+<p>For the uninitiated, whilst running an experiment on my laptop, I have access to all of the compute that my laptop has to offer (<em>which, for most of the things that I want to do, is woefully inadequate</em>).</p>
+
+<p>Now, say I have access to a bunch of machines, each of which has a bunch of GPUs. I also have a bunch of people who’d like to use said GPUs.</p>
+
+<p>Who gets to use which GPU? For how long? What if I require 4 GPUs on the same machine? What if someone with a higher priority requires the GPUs that I’m currently using?</p>
+
+<p>Enter <a href="https://slurm.schedmd.com/">Slurm</a>.</p>
+
+<p>Slurm is a workload manager which, amongst other things, takes care of resource allocation and scheduling. I specify the resources that I require (say 1 GPU, 4 CPUs, 2 hours of compute), along with a script that I’d like to run, and submit this as a job using <code>sbatch</code>.</p>
+
+<p>A couple of other commands that’ll be useful for the rest of this blog are</p>
+
+<ul>
+  <li><code>squeue</code> – to look at the jobs in the queue, including the ones currently running.</li>
+  <li><code>sacct</code> – to get accounting information pertaining to my jobs.</li>
+</ul>
+
+<p>Also, the machine that I SSH into (the login node) and the machine on which my experiment eventually runs (a compute node) serve different purposes.</p>
+
+<p>Now, there are two things of interest to us here.</p>
+
+<ol>
+  <li>There may be an arbitrarily long duration between me submitting a job and the job actually starting.</li>
+  <li>Having been allotted the resources, I may have to relinquish them midway through my experiment (pre-emption).</li>
+</ol>
+
+<p>The second of these was what got me interested in building this in the first place. The first, as we shall see, is also quite annoying.</p>
+
+<h3 id="architecture">Where do I run the agent?</h3>
+
+<p>On my laptop!</p>
+
+<p>In an earlier iteration, I had a job running on the cluster monitoring the other jobs in the event that they got pre-empted.</p>
+
+<p>What happens if the job monitoring the other jobs gets pre-empted?</p>
+
+<p>Well, it did.</p>
+
+<p>I’d like to be able to terminate a Claude Code session without having to terminate my experiments. I’d also like to be able to lose access to a GPU midway through an experiment without losing the agent that was supposed to figure out what to do in the event that I lost access to the GPU.</p>
+
+<p>And, in all likelihood, I’d be working on a particular research problem for a considerably longer duration than either of the above.</p>
+
+<p>So, I have the following setup.</p>
+
+<figure>
+  <a href="figures/01-architecture.svg"><img src="figures/01-architecture.svg" width="720" height="565" alt="The laptop exchanges project code and tinker branches with Babel via Git. The ae CLI submits jobs over SSH and retrieves small results. Checkpoints stay on Babel."></a>
+  <figcaption><em>(I TA-ed Software Engineering, duh, ofc I can grok such diagrams)... The orchestrator runs locally on my laptop. The experiments run on Babel. I get back the relevant bits of the results whilst the larger artifacts (model checkpoints, datasets, etc.) stay on the cluster. You can click on any of the figures in this blog to open up the SVGs.</em></figcaption>
+</figure>
+
+<p>I call the agent running on my laptop the <strong>orchestrator</strong>. This is the agent that I interact with, give my specifications to, discuss the results with, etc.</p>
+
+<p>I’ve written a CLI, <code>ae</code>, which the orchestrator can use to do a bunch of the more mundane things such as checking the state of the Git repo, submitting jobs, fetching results, etc.</p>
+
+<p>I also have coding agents running on the compute side which I call <strong>tinkers</strong> (<em>I quite like this name</em>).</p>
+
+<p>A tinker is given a fairly well-defined problem, the set of files that it’s allowed to modify, stuff that it’s explicitly <em>not</em> supposed to do and a command using which it can demonstrate that it has accomplished what it set out to do. Each of these works on its own branch.</p>
+
+<p>The orchestrator then goes through the diff and verifies the changes.</p>
+
+<p>A small digression on the last bit.</p>
+
+<p>Say, I’ve asked a tinker to fix an issue with my dataloader. It goes ahead, fixes the issue, writes a unit test for the same, runs it and tells me that all the tests have passed.</p>
+
+<p>Wonderful!</p>
+
+<p>Now, where did it get the config that it passed to the dataloader whilst testing it? Did it get it from the script that generates the configs for my training runs? Or, did it write up a config that it knew the dataloader would accept?</p>
+
+<p>I could very well have a perfectly functional dataloader, a perfectly functional unit test and an inability to load any data whatsoever whilst training my model.</p>
+
+<p>Hence, I’d like to know what exactly it ran, along with the output of the same.</p>
+
+<h3 id="which-version-of-my-code-ran">Which version of my code am I running?</h3>
+
+<p>This is a fun one.</p>
+
+<p>Say, I submit a job using the following (<em>grossly oversimplified</em>) script.</p>
+
+<pre><code class="language-bash">cd my-repo
+python train.py</code></pre>
+
+<p>Whilst waiting for my job to start, I decide to work on another one of my experiments, make a bunch of changes to <code>train.py</code> and submit another job.</p>
+
+<p>Which version of <code>train.py</code> does the first job run?</p>
+
+<p>Well, whichever version of <code>train.py</code> happens to be present in <code>my-repo</code> when the first job executes the second line of the script.</p>
+
+<p>:)</p>
+
+<p>Now, I could be very diligent about maintaining separate copies of my code for each of my experiments. I also happen to have a fairly well-established piece of software that does a very good job of maintaining different versions of my code.</p>
+
+<p>Git!</p>
+
+<p>Prior to submitting a job, <code>ae</code> checks the cleanliness of the code tree, notes down the commit corresponding to the code that I intend to run and prepares a separate checkout of the same on the cluster (using Git worktrees).</p>
+
+<figure>
+  <a href="figures/02-pinning.svg"><img src="figures/02-pinning.svg" width="720" height="507" alt="Job 101 runs code A even after the branch moves to B. A notes-only edit preserves the code ID. Both code ID and recipe hash determine the run directory."></a>
+  <figcaption><em>I submit a job whilst at A, make a bunch of changes and move to B. The first job continues to have access to A irrespective of what I do to my working branch.</em></figcaption>
+</figure>
+
+<p>There’s a small caveat here.</p>
+
+<p>I maintain all of my research-related documentation, experiment specifications, findings, etc. in the same repo as my code, under <code>research/</code>. And, I’d quite like to version these as well.</p>
+
+<p>Say, I’ve completed a particularly expensive phase of an experiment. I go through my research notes, find a typo, correct it and commit the change.</p>
+
+<p>I now have a different commit hash.</p>
+
+<p>Do I recompute everything?</p>
+
+<p>So, in addition to maintaining the exact commit corresponding to a run, I compute a separate identity for the code using the Git tree with the research workspaces excluded.</p>
+
+<p>There’s another small caveat to this small caveat. The recipe for the experiment itself resides in the research workspace. I could change a hyperparameter in the recipe and have the exact same code identity.</p>
+
+<p>Hence, I hash the recipe as well.</p>
+
+<p>This allows me to reuse completed phases, subject to the code and the recipe matching, whilst continuing to make changes to my research notes.</p>
+
+<p>I’ve used the word <em>phase</em> a couple of times now without specifying what constitutes a phase.</p>
+
+<p>Say, I’ve trained my model and am halfway through evaluating it when my job gets pre-empted. On being requeued, my script starts executing from the first line. I’d be quite displeased if, in order to evaluate my model, I had to train it all over again.</p>
+
+<p>So, for each <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/procedures/experiments.md">phase</a> I specify</p>
+
+<pre><code class="language-bash">phase &lt;name&gt; "&lt;done-predicate&gt;" "&lt;command&gt;"</code></pre>
+
+<p>Essentially, how do I figure out if I’m done with this bit? And, if I’m not, what do I run?</p>
+
+<p>Now, if I save a checkpoint at the end of every epoch, checking for the existence of <em>a</em> checkpoint is a perfectly good way of figuring out if I’ve trained my model for at least one epoch. I did, however, want to train it for 100.</p>
+
+<p>Also, before someone points this out, I could do all of the above, have my script read from a directory called <code>latest</code> and run the exact same code on two entirely different datasets.</p>
+
+<p>For reproducibility, one would also have to keep track of the versions of the datasets, the environment, the seeds, the evaluation protocol, etc.</p>
+
+<h3 id="why-should-i-pay-a-language-model-to-wait">Why should I pay an LLM to wait?</h3>
+
+<p>Say, I have an experiment that takes 8 hours to run and I’d like to check up on it once every 5 minutes.</p>
+
+<p>That’s 96 checks.</p>
+
+<p>What exactly do I require the reasoning capabilities of Claude Opus for on the 43rd invocation of <code>sacct</code>?</p>
+
+<p>So, I have a small watcher, <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/bin/ae-watch"><code>ae-watch</code></a>, which periodically queries Slurm and wakes the orchestrator up on the occurrence of certain events (a job failing, a group of jobs completing, etc.).</p>
+
+<p>The orchestrator can then go through the relevant logs and artifacts, figure out what needs to be done, do the needful and set up the watcher again.</p>
+
+<figure>
+  <a href="figures/03-watcher.svg"><img src="figures/03-watcher.svg" width="720" height="551" alt="The agent starts ae-watch. Three sacct checks show job 102 pending, running and failed. The watcher exits on failure, waking the agent to inspect the logs and re-arm it."></a>
+  <figcaption><em>Each of the dots corresponds to a query to Slurm. I require the services of my very intelligent (and very expensive) LLM only at the last dot in this particular example.</em></figcaption>
+</figure>
+
+<p>There’s an interesting little edge case here which I’d like to elaborate upon.</p>
+
+<p>Say, I have an experiment called <code>exp1</code>, corresponding to a Slurm job with ID 101. The job completes successfully.</p>
+
+<p>I now make some changes and resubmit <code>exp1</code>. This time around, I get a job ID of 102.</p>
+
+<p>For a small duration of time, the only accounting information that I have access to for <code>exp1</code> is that pertaining to job 101.</p>
+
+<p>Has <code>exp1</code> completed successfully?</p>
+
+<p>Well, which <code>exp1</code>?</p>
+
+<p>I maintain a ledger of submissions which, amongst other things, allows me to figure out which particular Slurm job I’m currently interested in. I then query Slurm for information pertaining to <em>that</em> job.</p>
+
+<p>If I don’t have any information pertaining to 102 yet, I don’t have any information pertaining to 102 yet.</p>
+
+<p>The fact that 101 completed successfully is of very little consequence to me whilst trying to answer the above question.</p>
+
+<h3 id="what-should-survive-a-context-reset">What happens when I run out of context?</h3>
+
+<p>Or, for that matter, what happens when I decide to close my laptop and get back to working on the problem a couple of days later?</p>
+
+<p>Here’s a small exercise.</p>
+
+<p>Get rid of the entirety of the conversation that you’ve had with your coding agent. Retain all of the files that it has access to, along with whatever’s running on the cluster.</p>
+
+<p>Start a new session and ask it why you’re running a particular experiment.</p>
+
+<p>I think the <em>why</em> is quite important here.</p>
+
+<p>Going back to the graph of hypotheses that I mentioned at the start of this blog, I may have a perfectly good description of each of the nodes of the graph (the experiments), along with the status of each of them, and have absolutely no information pertaining to the edges of the graph.</p>
+
+<p>Why was I interested in running B after A? What particular observation in A warranted me running B? Under what circumstances would I have decided against running B?</p>
+
+<p>And, did I, in the course of my very lengthy discussion with Claude, change my mind about any of the above?</p>
+
+<figure>
+  <a href="figures/04-resume.svg"><img src="figures/04-resume.svg" width="720" height="554" alt="A fresh session reads the workspace and checks newer evidence against the handover. With a changed evaluator it compares sample IDs before deciding whether to run more jobs."></a>
+  <figcaption><em>The new session goes through the current specification, state of the project, pending tasks and the handover from the previous session. It can then query Slurm and look up the relevant artifacts as and when required.</em></figcaption>
+</figure>
+
+<p>I maintain a separate workspace for each of my studies under <code>research/&lt;workspace&gt;/</code> in the host repo.</p>
+
+<p>The following is a brief description of the more important bits of the workspace.</p>
+
+<div class="wp-block-table">
+  <table>
+    <thead>
+      <tr><th scope="col">File / directory</th><th scope="col">What goes in here?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>project/</code></td><td>What I’d originally asked the agent to do, along with dated amendments to the same.</td></tr>
+      <tr><td><code>logs/<wbr>STATE.md</code></td><td>What we currently know (<em>and think we know</em>) about the problem, along with references to the supporting evidence.</td></tr>
+      <tr><td><code>logs/<wbr>CHECKLIST.md</code></td><td>Stuff that’s left to be done, dependencies amongst the tasks, blockers, etc.</td></tr>
+      <tr><td><code>logs/<wbr>DECISIONS.md</code></td><td>Why we decided to do something a certain way, particularly when we’ve deviated from the original plan.</td></tr>
+      <tr><td><code>logs/<wbr>FINDINGS.md</code></td><td>Findings from the experiments, along with references to the corresponding artifacts.</td></tr>
+      <tr><td><code>logs/<wbr>LEDGER.jsonl</code></td><td>The submission ledger that I’d mentioned in the previous section.</td></tr>
+      <tr><td><code>artifacts/</code></td><td>Experiment recipes, briefs for the tinkers, the relevant outputs of the experiments, etc.</td></tr>
+      <tr><td><code>handover/</code></td><td>A short handover from one session to the next.</td></tr>
+      <tr><td><code>reports/<wbr>report.md</code></td><td>A considerably more readable account of what we’ve done thus far.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Now, what would constitute a useful handover?</p>
+
+<p>Say, I’ve made some changes to my evaluation code and have observed an improvement in the aggregate performance of my model.</p>
+
+<p>One of the things that I’d like to check before getting all excited about this improvement is whether I’ve evaluated my model on the same set of samples in both cases.</p>
+
+<p>It could very well be the case that my new evaluation code drops the last, incomplete batch of samples and that my model performs particularly poorly on these samples.</p>
+
+<p>A handover stating that I’d observed a change in the aggregate upon modifying the evaluator and that I was yet to compare the two sets of evaluated sample IDs would be quite useful.</p>
+
+<p>For one, I can do a set difference without having to requisition an A100.</p>
+
+<p>Also, I suspect that a fair bit of the above would be useful to me even if I were to get rid of the agent altogether.</p>
+
+<h3 id="i-made-the-instructions-too-long">I made the instructions too long</h3>
+
+<p>Every time the agent did something particularly stupid, I’d add a little something to its instructions asking it to refrain from doing said stupid thing in the future.</p>
+
+<p>As you can imagine, there are quite a few stupid things that one can do whilst conducting research.</p>
+
+<p>I ended up with an operating manual comprising <strong>7,524 words</strong>.</p>
+
+<p>For some perspective, consider having to go through the entirety of this blog a couple of times over before being allowed to check whether your job’s still running.</p>
+
+<p>I’ve since brought down the number of words in the <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/agent.md">always-loaded instructions</a> to ~2,000. The more elaborate procedures pertaining to job submissions, code reviews, audits, report generation, etc. are loaded as and when the agent needs to perform the corresponding tasks.</p>
+
+<p>Now, have I actually improved the performance of my agent?</p>
+
+<p>I have no idea. I’ve established that I can reduce the word count of a document.</p>
+
+<p>An experiment that I’d be quite interested in running would be to give two fresh instances of the agent (<em>one with each set of instructions</em>) the exact same research workspace midway through a study and look at the first few things that each of them does.</p>
+
+<ul>
+  <li>Does it pick up on a change that I’d made to the original specification?</li>
+  <li>Does it figure out that a particular failure is yet to be resolved?</li>
+  <li>Does it go ahead and schedule a bunch of GPU jobs to answer a question that it could’ve answered by going through the existing artifacts?</li>
+</ul>
+
+<p>Would be quite funny if I had to use the above setup to run experiments to figure out how well the above setup works.</p>
+
+<h3 id="trying-it-out">Trying it out</h3>
+
+<p>The <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/README.md">README</a> should have pretty much everything that you require to get started.</p>
+
+<p>A fair bit of the default configuration is specific to Babel. If you’re using another cluster, please do go through the partitions, storage paths, resource limits, access policies, etc. before unleashing your agent on it.</p>
+
+<p>Once I’ve set up the harness in the repo that I’m working on, I can start off with something along the lines of</p>
+
+<blockquote>
+  <p>Create the research workspace <code>research/demo/</code> from my specification in <code>specs/demo.md</code>.</p>
+</blockquote>
+
+<p>And, in an entirely new session,</p>
+
+<blockquote>
+  <p>Resume the research workspace <code>research/demo/</code>. Tell me which question is still open and what evidence would resolve it.</p>
+</blockquote>
+
+<p>I’m particularly fond of the second prompt.</p>
+
+<h3 id="final-thoughts">Final thoughts</h3>
+
+<p>I started out wanting to spend less time maintaining pre-emptible jobs and ended up spending a considerable amount of time figuring out how to maintain an agent that maintains my pre-emptible jobs.</p>
+
+<p>Oh well.</p>
+
+<p>Coming back to the graph of hypotheses, I think I was being a little ambitious when I said that I’d give the agent a graph and have it carry out the experiments with precision.</p>
+
+<p>For one, I don’t think I’d have a very well-defined graph to begin with. A fair few of the things that I’d be interested in exploring would occur to me whilst going through the results of the experiments that I’d already run. I’d also probably want to prune away a fairly large portion of the graph in the process.</p>
+
+<p>I’d quite like to be able to have this discussion with the agent over the course of a couple of weeks, possibly spanning multiple sessions, without having to re-educate it (<em>and, at times, myself</em>) on the entirety of the work that we’ve done thus far.</p>
+
+<p>And, if at the end of this discussion it suggests that I spend another 100 GPU hours running a bunch of experiments, I’d like to be able to ask it a fairly simple question.</p>
+
+<p><em>What do I stand to learn from doing this that I don’t already know?</em></p>
+
+<h3 id="sources-and-code">Sources and code</h3>
+
+<ul>
+  <li><a href="https://github.com/FlightVin/slurm-agentic-engineering/tree/58e81aae78d068d76885bf75b455b98f8eda3574">slurm-agentic-engineering</a> – <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/docs/ARCHITECTURE.md">Architecture</a> and <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/agent.md">operating contract</a>.</li>
+  <li><a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/procedures/experiments.md">Experiment recipes</a> and <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/procedures/submission.md">job submission</a>.</li>
+  <li><a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/procedures/memory.md">Workspace and memory management</a>.</li>
+  <li><a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/procedures/monitoring.md">Monitoring jobs</a> and <a href="https://github.com/FlightVin/slurm-agentic-engineering/blob/58e81aae78d068d76885bf75b455b98f8eda3574/bin/ae-watch"><code>ae-watch</code></a>.</li>
+  <li>Slurm documentation – <a href="https://slurm.schedmd.com/sbatch.html"><code>sbatch</code></a>, <a href="https://slurm.schedmd.com/squeue.html"><code>squeue</code></a> and <a href="https://slurm.schedmd.com/sacct.html"><code>sacct</code></a>.</li>
+  <li><a href="https://git-scm.com/docs/git-worktree">Git worktrees</a>.</li>
+</ul>
+</article>
+
+      <p class="blog-footer"><a href="../">&larr; All blogs</a></p>
+    </main>
+  </body>
+</html>
